@@ -652,7 +652,7 @@
 <aside aria-label="练习计时">
 <strong>练习计时</strong>
 <div class="clock"><span data-time>01:00</span><small data-phase>准备</small></div>
-<div class="actions"><button class="primary" data-start>开始准备</button><button data-speak>开始作答</button></div>
+<div class="actions"><button class="primary" data-start>开始准备</button><button data-speak>开始作答</button><button type="button" data-reset-timer>重置</button></div>
 <div class="hotkeys timer-keys" aria-label="计时快捷键">
 <span><kbd>Space</kbd> 开始 / 暂停</span>
 <span data-part-two-key hidden><kbd>P</kbd> 开始 Part 2 作答</span>
@@ -1678,6 +1678,12 @@ async function importData(event) {
   run(remaining || duration());
  });
  find('speak').addEventListener('click', () => { phase = '作答'; run(settings.p2); });
+ find('reset-timer').addEventListener('click', () => {
+  clearInterval(timer);
+  running = false;
+  remaining = duration();
+  clock();
+ });
  render();
 })();
 </script>
