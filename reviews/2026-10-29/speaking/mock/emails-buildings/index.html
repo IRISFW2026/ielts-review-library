@@ -587,6 +587,7 @@
 #spStudio .sidebar-nav button{justify-content:center;border-color:var(--line)}
 }
 #spStudio .question-audio{margin-top:12px}#spStudio [data-play-question]{background:var(--tint);border-color:var(--line);color:var(--accent);font-weight:600}#spStudio [data-play-question] span{margin-right:4px;font-size:.8em}
+#spStudio .sentence-guide{margin:8px 0 12px;padding-left:26px}#spStudio .sentence-guide li{padding:5px 0 5px 4px}#spStudio .sentence-guide li::marker{color:var(--accent);font-weight:650}#spStudio .sentence-guide small{display:block;color:var(--muted);margin-top:2px}
 </style>
 <section id="spStudio" aria-label="雅思口语复习页">
 
@@ -646,7 +647,7 @@
 <button data-done aria-pressed="false">标记已练</button> <button data-export>导出本套笔记</button> <span data-export-status role="status"></span>
 <textarea data-export-text aria-label="导出文本" readonly hidden></textarea>
 <details data-review><summary>看作答思路和参考答案</summary>
-<strong>审题与展开</strong><p data-strategy></p>
+<strong>逐句作答指导</strong><p class="hint" data-line-length></p><ol class="sentence-guide" data-sentence-guide></ol><p class="hint" data-strategy></p>
 <strong>我的整合答案</strong><p class="answer" data-answer lang="en"></p>
 <div class="card-actions"><button data-listen>朗读答案</button><button data-copy>复制答案</button><span data-copy-status role="status"></span></div><p class="hint" data-practice-voice role="status"></p>
 <p><strong>中文释义</strong></p><p class="answer" data-translation></p>
@@ -689,6 +690,24 @@
   'p2-m':[8,9,10,11,12,13,14,15], 'p2-l':[16,17,18,19],
   'p3-1':[20,21], 'p3-2':[22], 'p3-3':[23], 'p3-4':[20,21,23]
  };
+ const lessonSentencePlans = {
+ 'p1-1':['直接说自己发邮件的频率。','说主要用来联系朋友或写给未来的自己。','补一句你想记录什么感受，或什么时候需要正式沟通。'],
+ 'p1-2':['先说邮件在中国日常沟通中普不普遍。','说人们平时更常用微信，并讲一个原因。','用工作邮件举例说明邮件仍然用在哪儿。'],
+ 'p1-3':['先预测日常邮件未来会增多还是减少。','解释即时通讯为什么会改变使用习惯。','补一句在正式沟通等场合为什么还会用邮件。'],
+ 'p1-4':['用过去时回答小时候有没有收到过信。','交代是谁写的、什么时候收到。','说说这封信为什么让你记得。'],
+ 'p1-5':['直接说你通常更喜欢写信还是发消息。','说明日常用消息的原因。','用写给未来的自己举例，说明你何时会改用写信。'],
+ 'p3-1':['先说明你是否支持保留旧建筑。','解释旧建筑能让人理解哪一段历史或城市变化。','举一个具体的旧建筑及其保留下来的价值。'],
+ 'p3-2':['先点名年轻人可能偏好的房屋类型。','具体说他们为什么看重位置、通勤或绿化。','说明预算如何改变这个选择。'],
+ 'p3-3':['直接表明你是否赞成建筑风格都一样。','用成本或街道观感解释统一风格的好处。','指出城市为什么还需要有特色的建筑。'],
+ 'p3-4':['直接回应是否应该全部拆除。','说明哪类旧建筑值得保留，哪类有安全问题。','举一个修复或改作他用的例子。']
+ };
+ function lineGuide(item) {
+  if(item.part!==2)return lessonSentencePlans[item.id].map(step=>[step]);
+  const details = item.id==='p2-m'
+    ? ['说它位于大浪时尚小镇，再交代你如何知道它。','挑一个外观细节，例如曲线、外墙或入口，描述它像什么。','交代它是品牌总部，再说明它和普通办公楼在观感上有什么不同。','用「故事感」或「想探索」说明你喜欢它的原因。']
+    : ['说它位于龙华观湖，交代你什么时候看到它。','挑一处细节，例如白色体块、月球装置或水中倒影，把画面说具体。','说明它的阅读或文化用途。','讲清这种现代而宁静的环境为什么吸引你。'];
+  return [['点名你要介绍的建筑。'],...[...find('prompts').querySelectorAll('li')].map((li,i)=>[details[i],li.textContent])];
+ }
  const guides = {
   1:['正式考试 4–5 分钟','先直接回答，再补一个原因或细节。练习时每题约 15–25 秒通常够用。','听清时态和问法。问频率就先说频率，问偏好就先给选择，再补理由。'],
   2:['正式考试准备 1 分钟，作答 1–2 分钟','用关键词列提纲，沿着题卡提示讲。加入一个具体细节或小片段，再解释自己的感受。模考可以练到接近 2 分钟。','准备时只写关键词。讲完外观和用途后，给喜欢的原因留出时间。'],
@@ -1483,7 +1502,19 @@ async function importData(event) {
   updateDone();
   find('guide-title').textContent = 'Part ' + part + ' 作答方法';
   [find('guide-time').textContent,find('guide-method').textContent,find('guide-tip').textContent] = guides[part];
-  find('strategy').textContent = strategy + '。' + detail;
+  find('strategy').textContent = detail;
+  find('line-length').textContent = part === 1 ? '练习建议：先说 2 句，有细节再补第 3 句。' : part === 2 ? '练习建议：先用 1 句点题，再按每个提示点说 1–2 句。' : '练习建议：先用 3 句把观点说完整，考官追问时再展开。';
+  find('sentence-guide').replaceChildren(...lineGuide(item).map(([instruction, cue]) => {
+   const row = document.createElement('li');
+   row.textContent = instruction;
+   if(cue){
+    const label = document.createElement('small');
+    label.lang = 'en';
+    label.textContent = cue;
+    row.append(label);
+   }
+   return row;
+  }));
   find('translation').textContent = translation;
   find('chunks').replaceChildren(...chunkIndices[item.id].map(i => term(existingChunks[i])));
   find('answer').textContent = answer;
