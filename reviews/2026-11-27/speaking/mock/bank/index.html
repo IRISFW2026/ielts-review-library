@@ -668,7 +668,7 @@
 <details data-review><summary>看作答思路和英文示例</summary>
 <strong>审题与展开</strong><p data-strategy></p>
 <strong>英文答题框架</strong><p class="answer" data-answer lang="en"></p>
-<div class="card-actions"><button data-listen>朗读练习开头</button><button data-copy>复制框架</button><span data-copy-status role="status"></span></div>
+<div class="card-actions"><button data-listen>朗读练习开头</button><button data-copy>复制框架</button><span data-copy-status role="status"></span></div><p class="hint" data-practice-voice role="status"></p>
 <p><strong>中文释义</strong></p><p class="answer" data-translation></p>
 <p><strong>可用语块</strong></p><div class="terms" data-chunks></div>
 
@@ -839,6 +839,7 @@
   return box;
  }
  root.querySelectorAll('[data-view]').forEach(button => button.onclick = () => {
+  readingView.stopSound();
   view = button.dataset.view;
   root.querySelectorAll('[data-pane]').forEach(pane => pane.hidden = pane.dataset.pane !== (view === 'cards' || view === 'words' ? 'vocabulary' : view));
   root.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
@@ -847,7 +848,7 @@
   else if (vocabulary) root.querySelector('[data-pane="vocabulary"]').append(readingRoot);
   readingRoot.hidden = !(vocabulary || view === 'settings');
   if (!readingRoot.hidden) {
-   readingView(view === 'words' ? 'library' : view);
+   readingView.navigate(view === 'words' ? 'library' : view);
    if (vocabulary) readingRoot.querySelector('#app').focus();
   }
 
@@ -875,6 +876,7 @@
 
 
 const KEY=CONFIG.storageKey, SETTINGKEY=KEY+'-settings';
+const SPEECHKEY='ielts-speaking-voice-v1';
 const LABELS={new:'未学',1:'不熟悉',2:'有点吃力',3:'基本掌握',4:'熟练掌握'};
 const CARD_LABELS={new:'未学',1:'Again · 重来',2:'Hard · 吃力',3:'Good · 记得',4:'Easy · 轻松'};
 const FAMILIARITY_OPTIONS=[[1,'不熟悉'],[2,'有点吃力'],[3,'基本掌握'],[4,'熟练掌握']];
@@ -1067,7 +1069,7 @@ function sentenceList(){
  renderSentenceCollection();
 }
 
-function settingsPage(){return `<section class="card settings"><h2>让学习适合你</h2><label>英语朗读音色<select id="voice-select"></select></label><p class="small muted">优先推荐 Natural、Neural、Premium 等自然音色。可用音色由浏览器和系统提供；没有自然音色时，请在设备的语音设置中添加英语增强语音。</p><label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="${settings.rate}"><span id="rate-label">${settings.rate} ×</span></label><label>发音来源<select id="engine"><option value="device">设备英语语音 · 单词、短语、句子</option></select></label><div>${playButton(DATA.sentences[0]?.en||CONFIG.title,'试听所选音色')}</div><label>每天新词数量<input id="daily" type="number" min="1" max="100" value="${settings.daily}"></label><p id="daily-status" class="small muted" aria-live="polite">${dailyProgressText(settings.daily)} 修改数量后，返回翻卡页面即可按新额度重新安排队列。</p><p class="small muted">翻卡揭晓释义后，用 Again / Hard / Good / Easy 四档判断熟练度，也可以在“全部词库”右侧直接选择对应熟练度。两个界面共用同一套进度记录，并自动安排下一次复习：首次 Again 约 1 分钟（复习后再次忘记则约 10 分钟）、Hard 约 10 分钟、Good 约 1 天、Easy 约 4 天；后续间隔随练习表现动态变化，最长 120 天。Enter 揭晓释义、Space 发音、数字键 1–4 评价。可导出进度备份。</p><div><h2>进度备份</h2><p class="muted small">可导出 JSON 备份词卡。</p><div class="row"><button id="export">导出进度</button><label><span class="sr">导入进度文件</span><input id="import" type="file" accept="application/json,.json"></label></div></div><p class="small muted">词库：${DATA.items.filter(x=>x.type==='word').length} 个单词与词汇条目、${DATA.items.filter(x=>x.type==='phrase').length} 组短语。模板中的省略号不参与拼写；部分语法模板保留具体表达，可在词库查看。</p>${CONFIG.cloudSync?window.KakapoCloudSync.settingsHTML():''}</section>`}
+function settingsPage(){return `<section class="card settings"><h2>让学习适合你</h2><label>英语朗读音色<select id="voice-select"></select></label><p class="small muted">默认优先 Google UK English Female，其次使用设备提供的自然英语音色。音色和语速用于作答朗读、翻卡和词库，并在口语套题间共用。</p><label>语速 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="${settings.rate}"><span id="rate-label">${settings.rate} ×</span></label><label>发音来源<select id="engine"><option value="device">设备英语语音 · 单词、短语、句子</option></select></label><div>${playButton('I enjoy going for a walk when the weather is nice.','试听所选音色')}</div><label>每天新词数量<input id="daily" type="number" min="1" max="100" value="${settings.daily}"></label><p id="daily-status" class="small muted" aria-live="polite">${dailyProgressText(settings.daily)} 修改数量后，返回翻卡页面即可按新额度重新安排队列。</p><p class="small muted">翻卡揭晓释义后，用 Again / Hard / Good / Easy 四档判断熟练度，也可以在“全部词库”右侧直接选择对应熟练度。两个界面共用同一套进度记录，并自动安排下一次复习：首次 Again 约 1 分钟（复习后再次忘记则约 10 分钟）、Hard 约 10 分钟、Good 约 1 天、Easy 约 4 天；后续间隔随练习表现动态变化，最长 120 天。Enter 揭晓释义、Space 发音、数字键 1–4 评价。可导出进度备份。</p><div><h2>进度备份</h2><p class="muted small">可导出 JSON 备份词卡。</p><div class="row"><button id="export">导出进度</button><label><span class="sr">导入进度文件</span><input id="import" type="file" accept="application/json,.json"></label></div></div><p class="small muted">词库：${DATA.items.filter(x=>x.type==='word').length} 个单词与词汇条目、${DATA.items.filter(x=>x.type==='phrase').length} 组短语。模板中的省略号不参与拼写；部分语法模板保留具体表达，可在词库查看。</p>${CONFIG.cloudSync?window.KakapoCloudSync.settingsHTML():''}</section>`}
 function render(){renderStats();readingRoot.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('subtitle').textContent={cards:CONFIG.title+' / 翻卡复习',sentences:'在句子里，听懂每一个词。',library:CONFIG.title+' / 全部词库',quiz:'题目依据与错因复盘',settings:'学习偏好与进度管理'}[view];$('app').innerHTML=view==='cards'?training():view==='library'?library():view==='sentences'?sentences():view==='quiz'?analysisPage():settingsPage();
 if($('kind')){$('kind').value=kind;$('kind').onchange=e=>{kind=e.target.value;if(view==='library')render();else buildQueue()}}if($('scope')){$('scope').value=scope;$('scope').onchange=e=>{scope=e.target.value;buildQueue()}}
 readingRoot.querySelectorAll('[data-study-stage]').forEach(button=>{button.onclick=()=>{studyStage=button.dataset.studyStage;buildQueue();readingRoot.querySelector(`[data-study-stage="${studyStage}"]`)?.focus()}});
@@ -1075,7 +1077,7 @@ if($('reset-study-stage'))$('reset-study-stage').onclick=()=>{studyStage='all';b
 if($('reveal'))$('reveal').onclick=reveal;if($('listen'))$('listen').onclick=()=>speak(current.audioTerm||current.term,true);if($('slow'))$('slow').onclick=()=>speak(current.audioTerm||current.term,true,0.65);if($('meaning-ok'))$('meaning-ok').onchange=e=>{meaningOK=e.target.checked;render()};if($('skip'))$('skip').onclick=()=>{next()};if($('refresh'))$('refresh').onclick=buildQueue;if($('early'))$('early').onclick=()=>{scope='all';buildQueue()};
 if($('star-filter')){$('star-filter').value=starFilter;$('star-filter').onchange=e=>{starFilter=e.target.value;if(view==='cards')buildQueue();else render()}}if($('search'))$('search').oninput=e=>{search=e.target.value;render();$('search').focus()};
 if(view==='sentences'){$('sentence-search').oninput=e=>{search=e.target.value;sentenceList()};sentenceList()}
-if(view==='settings'){voiceOptions();$('engine').value=settings.engine;$('engine').onchange=e=>{settings.engine=e.target.value;saveSettings()};$('voice-select').onchange=e=>{settings.voice=e.target.value;saveSettings();voiceStatus()};$('rate').oninput=e=>{settings.rate=Number(e.target.value);$('rate-label').textContent=settings.rate+' ×';saveSettings()};$('daily').oninput=e=>{let proposed=Math.max(1,Math.min(100,parseInt(e.target.value)||20));if($('daily-status'))$('daily-status').textContent=`设置为 ${proposed} 个；今日已接触 ${todayNew()} 个新词，剩余额度 ${Math.max(0,proposed-todayNew())} 个。`};$('daily').onchange=e=>{settings.daily=Math.max(1,Math.min(100,parseInt(e.target.value)||20));e.target.value=settings.daily;saveSettings();if($('daily-status'))$('daily-status').textContent=dailyProgressText(settings.daily)+' 返回翻卡页面后会按新额度重新安排队列。';toast(`每日新词上限已保存为 ${settings.daily} 个；到期复习不占用新词额度。`)};$('export').onclick=exportData;$('import').onchange=importData;if(CONFIG.cloudSync)window.KakapoCloudSync.bindSettings();}}
+if(view==='settings'){voiceOptions();$('engine').value=settings.engine;$('engine').onchange=e=>{settings.engine=e.target.value;saveSettings()};$('voice-select').onchange=e=>{saveSpeech('voice',e.target.value)};$('rate').oninput=e=>{saveSpeech('rate',Number(e.target.value));$('rate-label').textContent=settings.rate+' ×'};$('daily').oninput=e=>{let proposed=Math.max(1,Math.min(100,parseInt(e.target.value)||20));if($('daily-status'))$('daily-status').textContent=`设置为 ${proposed} 个；今日已接触 ${todayNew()} 个新词，剩余额度 ${Math.max(0,proposed-todayNew())} 个。`};$('daily').onchange=e=>{settings.daily=Math.max(1,Math.min(100,parseInt(e.target.value)||20));e.target.value=settings.daily;saveSettings();if($('daily-status'))$('daily-status').textContent=dailyProgressText(settings.daily)+' 返回翻卡页面后会按新额度重新安排队列。';toast(`每日新词上限已保存为 ${settings.daily} 个；到期复习不占用新词额度。`)};$('export').onclick=exportData;$('import').onchange=importData;if(CONFIG.cloudSync)window.KakapoCloudSync.bindSettings();}}
 readingRoot.addEventListener('click',e=>{
  let v=e.target.closest('[data-view]');if(v){stopSound();search='';navigate(v.dataset.view)}
  let p=e.target.closest('[data-say]');if(p)speak(p.dataset.say,DATA.items.some(x=>x.term===p.dataset.say));
@@ -1140,13 +1142,60 @@ readingRoot.addEventListener('change',e=>{
 });
 let audio=null,soundToken=0;
 function stopSound(){soundToken++;if(audio){audio.pause();audio=null}if('speechSynthesis'in window)speechSynthesis.cancel()}
-function voiceScore(v){return (/natural|neural|premium|enhanced/i.test(v.name)?100:0)+(!v.localService?30:0)+(/^en-GB/i.test(v.lang)?10:0)+(/Google|Microsoft|Samantha|Daniel|Serena/i.test(v.name)?5:0)}
-function selectedVoice(){return voices.find(v=>v.voiceURI===settings.voice)||voices[0]}
-function loadVoices(){voices=('speechSynthesis'in window?speechSynthesis.getVoices():[]).filter(v=>/^en(?:-|_)/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));voiceStatus();if(view==='settings')voiceOptions()}
-function voiceStatus(){let v=selectedVoice();$('voice-status').textContent=v?'英语音色 · '+v.name:('speechSynthesis'in window?'未检测到英语音色，请查看学习设置':'此浏览器不支持设备朗读，请尝试其他浏览器')}
-function voiceOptions(){if(!$('voice-select'))return;$('voice-select').innerHTML='<option value="">自动选择 · 优先自然英语音色</option>'+voices.map(v=>`<option value="${escapeHTML(v.voiceURI)}">${escapeHTML(v.name)} · ${escapeHTML(v.lang)}</option>`).join('');$('voice-select').value=settings.voice}
-function deviceSpeech(text,rate,token){if(token!==soundToken)return;if(!('speechSynthesis'in window)){toast('此浏览器不支持语音朗读，请换用支持语音的浏览器。');return}loadVoices();let v=selectedVoice();if(!v){toast('未检测到英语音色，请在系统中添加英语语音后重试。');return}let u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=rate;u.pitch=1;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('朗读未成功，请换一个英语音色。')};speechSynthesis.speak(u)}
-function speak(text,isTerm=false,rate=settings.rate){stopSound();deviceSpeech(text.replace(/…/g,' '),rate,soundToken)}
+function voiceScore(voice) {
+  if (/^Google UK English Female$/i.test(voice.name)) return 1000;
+  return (/natural|neural|premium|enhanced/i.test(voice.name)?100:0)
+    + (/^en[-_]GB$/i.test(voice.lang)?30:0)
+    + (!voice.localService?20:0)
+    + (/Google|Microsoft|Samantha|Daniel|Serena/i.test(voice.name)?5:0);
+}
+function selectedVoice(){return voices.find(voice=>voice.voiceURI===settings.voice)||voices[0]}
+function loadVoices(){
+  voices=('speechSynthesis' in window?speechSynthesis.getVoices():[])
+    .filter(voice=>/^en(?:[-_]|$)/i.test(voice.lang))
+    .sort((a,b)=>voiceScore(b)-voiceScore(a));
+  voiceStatus();
+  if(view==='settings')voiceOptions();
+}
+function voiceStatus(){
+  const voice=selectedVoice();
+  const message=voice
+    ? (settings.voice && voice.voiceURI!==settings.voice?'所选音色不可用 · ':'')+'英语音色 · '+voice.name
+    : '等待设备提供英语音色';
+  $('voice-status').textContent=message;
+  find('practice-voice').textContent=message+' · '+settings.rate+' ×';
+}
+function voiceOptions(){
+  const select=$('voice-select');
+  if(!select)return;
+  const unavailable=settings.voice&&!voices.some(voice=>voice.voiceURI===settings.voice)
+    ? '<option value="'+escapeHTML(settings.voice)+'">已保存的音色 · 当前不可用</option>' : '';
+  select.innerHTML='<option value="">自动 · 优先 Google UK English Female</option>'+unavailable+
+    voices.map(voice=>'<option value="'+escapeHTML(voice.voiceURI)+'">'+escapeHTML(voice.name)+' · '+escapeHTML(voice.lang)+'</option>').join('');
+  select.value=settings.voice;
+}
+function speak(text,isTerm=false,rate=settings.rate){
+  if(!text)return;
+  if(!('speechSynthesis' in window)){
+    find('practice-voice').textContent='当前浏览器不支持设备朗读。';
+    toast('当前浏览器不支持设备朗读。');
+    return;
+  }
+  stopSound();
+  loadVoices();
+  const voice=selectedVoice();
+  const utterance=new SpeechSynthesisUtterance(text.replace(/…/g,' '));
+  if(voice)utterance.voice=voice;
+  utterance.lang=voice?.lang||'en-GB';
+  utterance.rate=rate;
+  if(!voice)find('practice-voice').textContent='使用设备默认英语音色 · '+rate+' ×';
+  utterance.onerror=event=>{
+    if(['interrupted','canceled'].includes(event.error))return;
+    find('practice-voice').textContent='朗读未成功，请在学习设置中切换音色后重试。';
+    toast('朗读未成功，请切换英语音色后重试。');
+  };
+  speechSynthesis.speak(utterance);
+}
 function exportData(){let blob=new Blob([JSON.stringify({app:KEY,version:2,exportedAt:new Date().toISOString(),state,settings},null,2)],{type:'application/json'});let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=CONFIG.id+'-progress-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 
 function activateLibraryEntry(el){if(!el||view!=='library')return;activeLibraryId=el.dataset.libraryId;readingRoot.querySelectorAll('.library-entry').forEach(node=>node.classList.toggle('is-current',node===el))}
@@ -1192,13 +1241,15 @@ setInterval(()=>{renderStats();if(!readingRoot.hidden&&view==='cards'&&!current)
 migrateProgress();
 
 window.addEventListener('storage', event => {
-  if(event.key!==KEY && event.key!==SETTINGKEY)return;
+  if(event.key!==KEY && event.key!==SETTINGKEY && event.key!==SPEECHKEY)return;
   const fresh=loadReview();
   state=mergeRecordChanges(fresh.records,savedRecords,state);
   savedRecords=copyRecords(state);
   settings=fresh.settings;
   savedSettings={...settings};
-  renderStats();
+  voiceStatus();
+  if(view==='settings')render();
+  else renderStats();
   if(view==='sentences')sentenceList();
 });
 if(CONFIG.cloudSync)window.KakapoCloudSync.init({
@@ -1260,7 +1311,7 @@ function loadReview() {
   }
   return {
     records,
-    settings:{voice:'', rate:.9, daily:legacy.limit || 20, engine:'device', ...objectValue(raw.settings), ...readLocal(SETTINGKEY,{})}
+    settings:{voice:'', rate:.9, daily:legacy.limit || 20, engine:'device', ...objectValue(raw.settings), ...readLocal(SETTINGKEY,{}), ...readLocal(SPEECHKEY,{})}
   };
 }
 
@@ -1302,6 +1353,18 @@ function save() {
     toast('保存失败：浏览器存储不可用，请导出备份。');
     return false;
   }
+}
+
+function saveSpeech(key,value) {
+  settings[key] = value;
+  try {
+    const previous = readLocal(SPEECHKEY,{});
+    localStorage.setItem(SPEECHKEY,JSON.stringify({voice:settings.voice,rate:settings.rate,...previous,[key]:value}));
+  } catch {
+    toast('朗读设置仅在当前页面生效。');
+  }
+  stopSound();
+  voiceStatus();
 }
 
 function saveSettings() {
@@ -1445,7 +1508,7 @@ async function importData(event) {
 }
 
 
- return (destination) => { stopSound(); search=''; navigate(destination); };
+ return {navigate(destination){stopSound(); search=''; navigate(destination);}, speak, stopSound};
  })();
  let part = 1, index = 0, timer, running = false, phase = '准备', remaining = 60;
  const notes = saved.notes || {};
@@ -1470,14 +1533,7 @@ async function importData(event) {
   try { localStorage.setItem(storageKey+'-done',JSON.stringify([...done])); } catch {}
   updateDone();
  };
- find('listen').onclick = () => {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(byPart[part][index].starter);
-  utterance.lang = 'en-GB';
-  utterance.rate = 0.9;
-  speechSynthesis.speak(utterance);
- };
+ find('listen').onclick = () => readingView.speak(byPart[part][index].starter);
  find('copy').onclick = async () => {
   try {
    await navigator.clipboard.writeText(byPart[part][index].answer);
@@ -1509,6 +1565,7 @@ async function importData(event) {
   }, 150);
  }
  function render() {
+  readingView.stopSound();
   clearInterval(timer);
   running = false;
   phase = part === 2 ? '准备' : '作答';
