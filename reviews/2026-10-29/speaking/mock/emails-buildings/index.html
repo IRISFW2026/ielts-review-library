@@ -586,6 +586,7 @@
 #spStudio .sidebar-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #spStudio .sidebar-nav button{justify-content:center;border-color:var(--line)}
 }
+#spStudio .question-audio{margin-top:12px}#spStudio [data-play-question]{background:var(--tint);border-color:var(--line);color:var(--accent);font-weight:600}#spStudio [data-play-question] span{margin-right:4px;font-size:.8em}
 </style>
 <section id="spStudio" aria-label="雅思口语复习页">
 
@@ -619,6 +620,7 @@
 <h2 data-question lang="en">Describe a building you like</h2>
 <p data-question-zh></p>
 <ul data-prompts lang="en"><li>Where it is</li><li>What it looks like</li><li>What it is used for</li><li>And explain why you like it</li></ul>
+<div class="question-audio"><button type="button" data-play-question><span aria-hidden="true">▶</span> 播放题目</button></div>
 <div class="question-nav" data-questions hidden></div>
 <div class="hotkeys" aria-label="题目导航快捷键">
 <span><kbd>←</kbd> / <kbd>→</kbd> <span data-arrow-label>在当前 Part 内换题</span></span>
@@ -1416,6 +1418,12 @@ async function importData(event) {
   if (done.has(id)) done.delete(id); else done.add(id);
   try { localStorage.setItem('speaking1029-done',JSON.stringify([...done])); } catch {}
   updateDone();
+ };
+ find('play-question').onclick = () => {
+  const question = find('question').textContent.trim();
+  const prompts = part === 2 ? [...find('prompts').querySelectorAll('li')].map(item => item.textContent.trim()) : [];
+  const spokenText = [question, ...prompts].filter(Boolean).map(text => /[.!?]$/.test(text) ? text : text + '.').join(' ');
+  readingView.speak(spokenText);
  };
  find('listen').onclick = () => readingView.speak(byPart[part][index].answer);
  find('copy').onclick = async () => {
