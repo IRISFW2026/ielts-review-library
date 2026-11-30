@@ -4,6 +4,26 @@
   "naming": "MMDD-科目-题型-English topic 中文主题",
   "entries": [
     {
+      "id": "theatre-programmes-1130",
+      "date": "2026-11-30",
+      "skill": "听力",
+      "kind": "Part 3",
+      "en": "Theatre Programmes",
+      "zh": "剧院节目册",
+      "topic": "艺术与文化",
+      "tags": [
+        "1130 听力模考",
+        "单项选择",
+        "匹配"
+      ],
+      "description": "Q21–Q30 · 25 张词卡 · 70 段双语原文与原录音",
+      "path": "reviews/2026-11-30/listening/part-3/theatre-programmes/index.html",
+      "dateBasis": "用户提供的 1130 听力模考文档与录音",
+      "aliases": [],
+      "title": "1130-听力-Part 3-Theatre Programmes 剧院节目册",
+      "url": "/ielts-review-library/reviews/2026-11-30/listening/part-3/theatre-programmes/"
+    },
+    {
       "id": "robots-and-us-1130",
       "date": "2026-11-30",
       "skill": "阅读",
@@ -22,6 +42,46 @@
       "aliases": [],
       "title": "1130-阅读-模考-Robots and us 机器人与我们",
       "url": "/ielts-review-library/reviews/2026-11-30/reading/exam/robots-and-us/"
+    },
+    {
+      "id": "inclusive-design-1130",
+      "date": "2026-11-30",
+      "skill": "听力",
+      "kind": "Part 4",
+      "en": "Inclusive Design",
+      "zh": "包容性设计",
+      "topic": "科技与社会",
+      "tags": [
+        "1130 听力模考",
+        "笔记填空",
+        "同义定位"
+      ],
+      "description": "Q31–Q40 · 27 张词卡 · 42 段双语原文与原录音",
+      "path": "reviews/2026-11-30/listening/part-4/inclusive-design/index.html",
+      "dateBasis": "用户提供的 1130 听力模考文档与录音",
+      "aliases": [],
+      "title": "1130-听力-Part 4-Inclusive Design 包容性设计",
+      "url": "/ielts-review-library/reviews/2026-11-30/listening/part-4/inclusive-design/"
+    },
+    {
+      "id": "furniture-rental-companies-1130",
+      "date": "2026-11-30",
+      "skill": "听力",
+      "kind": "Part 1",
+      "en": "Furniture Rental Companies",
+      "zh": "家具租赁公司",
+      "topic": "生活与服务",
+      "tags": [
+        "1130 听力模考",
+        "表格填空",
+        "价格与拼写"
+      ],
+      "description": "Q1–Q10 · 19 张词卡 · 73 段双语原文与原录音",
+      "path": "reviews/2026-11-30/listening/part-1/furniture-rental-companies/index.html",
+      "dateBasis": "用户提供的 1130 听力模考文档与录音",
+      "aliases": [],
+      "title": "1130-听力-Part 1-Furniture Rental Companies 家具租赁公司",
+      "url": "/ielts-review-library/reviews/2026-11-30/listening/part-1/furniture-rental-companies/"
     },
     {
       "id": "frozen-food-1130",
@@ -61,6 +121,26 @@
       "aliases": [],
       "title": "1130-阅读-模考-Can the planet's coral reefs be saved? 地球上的珊瑚礁能获救吗？",
       "url": "/ielts-review-library/reviews/2026-11-30/reading/exam/coral-reefs/"
+    },
+    {
+      "id": "bidcaster-archaeological-dig-1130",
+      "date": "2026-11-30",
+      "skill": "听力",
+      "kind": "Part 2",
+      "en": "Bidcaster Archaeological Dig",
+      "zh": "比德卡斯特考古发掘",
+      "topic": "历史与文化",
+      "tags": [
+        "1130 听力模考",
+        "单项选择",
+        "地图标注"
+      ],
+      "description": "Q11–Q20 · 24 张词卡 · 51 段双语原文与原录音",
+      "path": "reviews/2026-11-30/listening/part-2/bidcaster-archaeological-dig/index.html",
+      "dateBasis": "用户提供的 1130 听力模考文档与录音",
+      "aliases": [],
+      "title": "1130-听力-Part 2-Bidcaster Archaeological Dig 比德卡斯特考古发掘",
+      "url": "/ielts-review-library/reviews/2026-11-30/listening/part-2/bidcaster-archaeological-dig/"
     },
     {
       "id": "who-should-fund-public-art",
