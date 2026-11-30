@@ -598,6 +598,7 @@
 #spStudio .bank-picker select{max-width:100%;min-width:0;font:inherit;padding:7px 9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px}
 @media(max-width:900px){#spStudio .sidebar .bank-topic{display:none}}
 #spStudio .question-audio{margin-top:12px}#spStudio [data-play-question]{background:var(--tint);border-color:var(--line);color:var(--accent);font-weight:600}#spStudio [data-play-question] span{margin-right:4px;font-size:.8em}
+#spStudio .sentence-guide{margin:8px 0 12px;padding-left:26px}#spStudio .sentence-guide li{padding:5px 0 5px 4px}#spStudio .sentence-guide li::marker{color:var(--accent);font-weight:650}#spStudio .sentence-guide small{display:block;color:var(--muted);margin-top:2px}
 </style>
 <section id="spStudio" aria-label="雅思口语复习页">
 <section class="bank-catalog" data-catalog>
@@ -636,7 +637,7 @@
 <button data-part="2" aria-pressed="true">Part 2 · 建筑题卡</button>
 <button data-part="3" aria-pressed="false">Part 3 · 建筑讨论</button>
 </nav>
-<div class="guide"><strong data-guide-title>Part 2 作答方法</strong><p data-guide-time>正式考试准备 1 分钟，作答 1–2 分钟。</p><p data-guide-method>用关键词列提纲，沿着题卡提示讲。加入一个具体细节，再解释自己的感受。</p><p class="hint" data-guide-tip>准备时只写关键词。讲完外观和用途后，给喜欢的原因留出时间。</p></div>
+<div class="guide"><strong data-guide-title>Part 2 作答方法</strong><p data-guide-time>正式考试准备 1 分钟，作答 1–2 分钟。</p><p data-guide-method>用关键词列提纲，沿着题卡提示讲。加入一个具体细节，再解释自己的感受。</p><p class="hint" data-guide-tip>准备时只写关键词。用几个关键词覆盖题卡提示点，把最具体的细节留给展开段。</p></div>
 <div class="layout">
 <article aria-live="polite"><div class="topic" data-topic>Part 2 · 个人陈述</div>
 <h2 data-question lang="en">Describe a building you like</h2>
@@ -668,7 +669,7 @@
 <button data-done aria-pressed="false">标记已练</button> <button data-export>导出本套笔记</button> <span data-export-status role="status"></span>
 <textarea data-export-text aria-label="导出文本" readonly hidden></textarea>
 <details data-review><summary>看作答思路和英文示例</summary>
-<strong>审题与展开</strong><p data-strategy></p>
+<strong>逐句作答指导</strong><p class="hint" data-line-length></p><ol class="sentence-guide" data-sentence-guide></ol><p class="hint" data-strategy></p>
 <strong>英文答题框架</strong><p class="answer" data-answer lang="en"></p>
 <div class="card-actions"><button data-listen>朗读练习开头</button><button data-copy>复制框架</button><span data-copy-status role="status"></span></div><p class="hint" data-practice-voice role="status"></p>
 <p><strong>中文释义</strong></p><p class="answer" data-translation></p>
@@ -815,6 +816,47 @@
  const byPart = {1:[],2:[],3:[]};
  lesson.forEach(item=>byPart[item.part].push(item));
  const data = Object.fromEntries(Object.entries(byPart).map(([key,rows])=>[key,rows.map(item=>[item.q,item.route.join(' → '),item.answer])]));
+ function cueSentence(prompt) {
+  const cue=prompt.trim().replace(/^and\s+/i,'').replace(/^explain\s+/i,'');
+  if (/^how you felt|^how you feel/i.test(cue)) return '说出当时最明显的一种感受，再讲是哪一个瞬间或细节让你有这个感受。';
+  if (/^how often/i.test(cue)) return '交代频率，再补充通常在哪个场合会做这件事。';
+  if (/^how (long|much|many)/i.test(cue)) return '给出大致时长、数量或程度，有需要时补充一个参照。';
+  if (/^whether|^how (easy|difficult)/i.test(cue)) return '先说明容易还是困难，再点出具体卡在哪一步或什么让事情变简单。';
+  if (/^when and where|^where and when/i.test(cue)) return '用一句话交代大致时间和地点，再补一个能让场景具体起来的细节。';
+  if (/^why/i.test(cue)) return '围绕这条提示给出一个主要原因，再用当时的行动、细节或结果说明。';
+  if (/^who/i.test(cue)) return '交代人物或群体是谁，再补上与你的关系或他们在这件事里的角色。';
+  if (/^when|^where/i.test(cue)) return '先把时间或地点说清，再补一句那时的情况或周围环境。';
+  if (/looks? like|what .* was like|what .* is like/i.test(cue)) return '先给整体印象，再描述一个能看见或听见的细节。';
+  if (/^how|^what .* (did|happened|found|reacted|said)/i.test(cue)) return '按先后顺序讲一个具体动作或经过，再交代紧接着发生了什么。';
+  return '直接交代这一项，再用一个名称、用途、动作或场景把它说具体。';
+ }
+ function cueGuide(prompts, opening) {
+  return [[opening], ...prompts.map(prompt=>[cueSentence(prompt),prompt])];
+ }
+ const sentencePlans = {
+  frequency:['直接说频率，例如每天、每周一两次或很少。','说你一般什么时候会做这件事。','补一句为什么会在这个场合做。'],
+  compare:['先选一个共同维度，例如时间、费用或便利程度。','沿着同一维度讲 A 的情况。','再讲 B 的情况，指出两者具体差在哪。'],
+  prefer:['直接选 A 或 B。需要分情况时，先说明你通常怎么选。','给出一个最影响你选择的原因。','补一个能体现这个原因的场景，或说明例外。'],
+  past:['用过去时直接回答有没有、什么时候或做了什么。','补一个当时的人、地点或动作。','有余裕时，说一句这个细节为什么让你记得。'],
+  change:['说以前一般是什么样。','说现在有什么具体变化。','指出一个推动变化的原因或举个例子。'],
+  future:['给出具体预测，例如会更普及、会减少，或主要由某群体使用。','解释一个会推动这项变化的因素。','补一句可能改变预测的条件。'],
+  reason:['直接说一个主要原因。','解释这个原因具体怎样影响相关人群或现象。','举一个能看出这层影响的例子。'],
+  method:['说清谁可以做哪件事。','说明具体怎么做，或从哪一步开始。','说明这一步会带来什么实际结果。'],
+  tradeoff:['直接说一个收益，并指出谁会受益。','说一个代价，并指出在哪种情况下会出现。','点明哪种情况下更值得。只问缺点时，可用前两句讲缺点和影响。'],
+  opinion:['先给出立场；如果有条件，顺带说出条件。','解释为什么会有这个判断，讲清一个因果关系。','举一个具体例子，或说明在哪种情况下结论会变。'],
+  detail:['直接说出题目问的类别、人物、地点或情况。','选一个具体例子，用一句话说清关键细节。','必要时补一句它为什么典型。']
+ };
+ function lineGuide(item) {
+  if(item.part===2) return cueGuide(item.prompts,'直接说要讲的人、事或物。可选素材：'+idea+'。');
+  const type = pattern(item.q);
+  if (/\b(downsides?|disadvantages?|drawbacks?)\b/i.test(item.q) && !/\badvantages\b/i.test(item.q)) {
+   return ['点出一个具体缺点。','说明它会影响谁，以及在什么时候出现。','用一个例子说清这个影响。'].map(step=>[step]);
+  }
+  if(item.part===1 && /^(do|are|is|can) you\b/i.test(item.q) && type==='detail'){
+   return ['先直接回答会不会、是不是或喜不喜欢。','给一个真实的原因或补一句你通常怎么做。'].map(step=>[step]);
+  }
+  return sentencePlans[type].map(step=>[step]);
+ }
  const guides = {
   1:['正式考试 4–5 分钟','先直接回答，再补一个原因或细节。练习时每题约 15–25 秒通常够用。','听清时态和问法。问频率就先说频率，问偏好就先给选择，再补理由。'],
   2:['正式考试准备 1 分钟，作答 1–2 分钟','用关键词列提纲，沿着题卡提示讲。加入一个具体细节或小片段，再解释自己的感受。模考可以练到接近 2 分钟。','准备时只写关键词。讲完外观和用途后，给喜欢的原因留出时间。'],
@@ -1590,7 +1632,19 @@ async function importData(event) {
   updateDone();
   find('guide-title').textContent = 'Part ' + part + ' 作答方法';
   [find('guide-time').textContent,find('guide-method').textContent,find('guide-tip').textContent] = guides[part];
-  find('strategy').textContent = strategy + '。' + detail;
+  find('strategy').textContent = detail;
+  find('line-length').textContent = part === 1 ? '练习建议：先说 2 句，有细节再补第 3 句。' : part === 2 ? '练习建议：先用 1 句点题，再按每个提示点说 1–2 句。' : '练习建议：先用 3 句把观点说完整，考官追问时再展开。';
+  find('sentence-guide').replaceChildren(...lineGuide(item).map(([instruction, cue]) => {
+   const row = document.createElement('li');
+   row.textContent = instruction;
+   if(cue){
+    const label = document.createElement('small');
+    label.lang = 'en';
+    label.textContent = cue;
+    row.append(label);
+   }
+   return row;
+  }));
   find('translation').textContent = translation;
   find('chunks').replaceChildren(...item.vocab.map(key => term(vocabulary[key][0]+'|'+vocabulary[key][1])));
   find('answer').textContent = answer;
