@@ -306,3 +306,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-bottom:c
 .reading-evidence{background:#edf4fc;border-left:4px solid #5482bd;color:#244d7b}.reading-evidence blockquote{margin:8px 0;font-size:17px;line-height:1.75;padding:0;border:0;color:#244d7b}.reading-evidence mark{background:#fce9a9;color:#704600;padding:1px 3px;border-radius:3px;font-weight:700}
 .reading-reasoning{background:#f8f6ef;color:#66552e}.reading-reasoning h3{color:#946019}.reading-dispute{padding:11px 14px;background:#fff6e6;border:1px solid #f1dfb8;border-radius:10px;color:#89520c;font-size:13px}
 @media(max-width:600px){.sentence-audio-line{grid-template-columns:28px minmax(0,1fr);gap:7px}.sentence-audio-line .speaker{width:28px;height:28px}.reading-review{padding:0!important;gap:16px}.reading-error-card{padding:15px}.reading-answer{padding:10px}.reading-answer>strong{font-size:17px}}
+
+.library-source-heading {
+  margin: 1.25rem 0 .5rem;
+  color: var(--ink, #155f59);
+  font-size: 1rem;
+}

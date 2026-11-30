@@ -36,7 +36,9 @@ Keep the module order, navigation labels, IDs, shared runtime, responsive behavi
 - Use distinct semantic color blocks: neutral grey for question, soft green for correct answer, soft red for user's answer, pale blue for source evidence, pale warm neutral for reasoning. Highlight only decisive evidence in the source sentence.
 - If the answer key is ambiguous or disputed, disclose it explicitly; never silently replace the user's answer or the official answer.
 - Important vocabulary (normally 4–5 stars) may include a `memory` object on the card back. It should explain authentic prefix/root/suffix or etymological elements, the word-building logic, and useful word-family members. Do not force false segmentations or attach memory notes to every item.
-- Six-column vocabulary content and the user's preferred priority ordering remain data/content requirements, not a reason to change the fixed layout.
+- Audit vocabulary against every paragraph from start to finish. Include useful non-basic words, unfamiliar senses of common words, fixed phrases and paraphrases from the passage, questions and options.
+- Deduplicate entries by vocabulary term and retain the earliest contextual occurrence. Store passage entries in paragraph order, then by first occurrence within each paragraph. Place terms found only in the questions or options after the passage, in question order.
+- Set `libraryOrder: 'passage'` in `READING_REVIEW_CONFIG` so the vocabulary module preserves this order across search and filters. Keep the six-column content, five-star importance and existing flashcard scheduling.
 
 ## Data contract
 

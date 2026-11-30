@@ -3,6 +3,7 @@
 - [ ] Page title and catalog display name follow the date / reading / type / bilingual title convention.
 - [ ] All five modules appear in the fixed order.
 - [ ] Vocabulary IDs are unique and stable; importance is 1–5 stars.
+- [ ] Audit every passage paragraph and the questions/options for useful vocabulary. Check all paragraph headings, the first-occurrence order inside each section and the placement of question-only vocabulary at the end.
 - [ ] Every memory note is linguistically valid; no invented root segmentation.
 - [ ] Every original sentence has one outline audio icon to its left; clicking reads the complete sentence.
 - [ ] Chinese reveal works and hard-sentence marking persists.
