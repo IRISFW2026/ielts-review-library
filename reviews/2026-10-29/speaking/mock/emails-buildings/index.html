@@ -1,4 +1,10 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff4f8"><title>1029-口语-模考-Emails & Buildings 邮件与建筑</title><meta name="description" content="Iris 的口语复习：Emails 五题、建筑两套个人素材、Part 3 四题。读懂思路，再开口复述。"><style>body{margin:0;padding:12px;background:#fff4f8} #spStudio{max-width:1380px;margin:auto} @media(max-width:500px){body{padding:0}}</style></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff4f8"><title>1029-口语-模考-Emails & Buildings 邮件与建筑</title><meta name="description" content="Iris 的口语复习：Emails 五题、建筑两套个人素材、Part 3 四题。读懂思路，再开口复述。"><style>body{margin:0;padding:12px;background:#fff4f8} #spStudio{max-width:1380px;margin:auto} @media(max-width:500px){body{padding:0}}#spStudio .speaking-principles{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#spStudio .framework-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12px}
+#spStudio .framework-line b{color:var(--muted);font-weight:600}
+#spStudio .framework-line strong{font-size:14px;color:var(--accent);line-height:1.5}
+#spStudio .principles-rules{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:10px;color:var(--muted)}
+#spStudio .principles-rules span:before{content:"•";color:var(--accent);margin-right:5px}
+@media(max-width:760px){#spStudio .principles-rules{gap:4px 9px}}</style></head><body>
 <style>
 #spStudio{color-scheme:light dark;--ink:light-dark(#242e43,#eeedf8);--base:light-dark(#fff4f8,#1b1a26);--paper:light-dark(#fff,#252435);--line:light-dark(#efdce5,#454158);--muted:light-dark(#59576d,#c0bad5);--accent:light-dark(#a02360,#ffadd4);--tint:light-dark(#fce4ef,#54263d);--go:light-dark(#a62361,#ffadd4);--on:light-dark(#fff,#361226);background:var(--base);color:var(--ink);font:15px/1.5 system-ui,sans-serif;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 #spStudio *{box-sizing:border-box}
@@ -615,7 +621,8 @@
 <button data-part="2" aria-pressed="true">Part 2 · 建筑题卡</button>
 <button data-part="3" aria-pressed="false">Part 3 · 建筑讨论</button>
 </nav>
-<div class="guide"><strong data-guide-title>Part 2 作答方法</strong><p data-guide-time>正式考试准备 1 分钟，作答 1–2 分钟。</p><p data-guide-method>用关键词列提纲，沿着题卡提示讲。加入一个具体细节，再解释自己的感受。</p><p class="hint" data-guide-tip>准备时只写关键词。讲完外观和用途后，给喜欢的原因留出时间。</p></div>
+<div class="guide"><strong data-guide-title>Part 2 作答方法</strong><p data-guide-time>正式考试准备 1 分钟，作答 1–2 分钟。</p><p data-guide-method>用关键词列提纲，沿着题卡提示讲。加入一个具体细节，再解释自己的感受。</p><p class="hint" data-guide-tip>准备时只写关键词。讲完外观和用途后，给喜欢的原因留出时间。</p>
+<div class="speaking-principles" aria-label="当前 Part 答题纲领"><div class="framework-line"><b>本部分答题顺序</b><strong data-framework>直接回答 → 原因 → 具体细节</strong></div><div class="principles-rules" aria-label="通用作答原则"><span>先回应题目</span><span>给出具体细节</span><span>解释逻辑关系</span><span>表达自然准确</span><span>不机械背诵模板</span></div></div></div>
 <div class="layout">
 <article aria-live="polite"><div class="topic" data-topic>Part 2 · 个人陈述</div>
 <h2 data-question lang="en">Describe a building you like</h2>
@@ -1502,6 +1509,7 @@ async function importData(event) {
   updateDone();
   find('guide-title').textContent = 'Part ' + part + ' 作答方法';
   [find('guide-time').textContent,find('guide-method').textContent,find('guide-tip').textContent] = guides[part];
+  find('framework').textContent = ({1:'直接回答 → 原因 → 具体细节',2:'开场 → 背景 → 描述 → 经历 → 感受',3:'观点 → 解释 → 例子 → 延伸'})[part];
   find('strategy').textContent = detail;
   find('line-length').textContent = part === 1 ? '练习建议：先说 2 句，有细节再补第 3 句。' : part === 2 ? '练习建议：先用 1 句点题，再按每个提示点说 1–2 句。' : '练习建议：先用 3 句把观点说完整，考官追问时再展开。';
   find('sentence-guide').replaceChildren(...lineGuide(item).map(([instruction, cue]) => {
