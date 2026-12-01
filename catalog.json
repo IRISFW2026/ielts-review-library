@@ -1,8 +1,67 @@
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "naming": "MMDD-科目-题型-English topic 中文主题",
   "entries": [
+    {
+      "id": "georgia-okeeffe-1201",
+      "date": "2026-12-01",
+      "skill": "阅读",
+      "kind": "模考",
+      "en": "Georgia O'Keeffe",
+      "zh": "乔治娅·欧姬芙",
+      "topic": "历史与文化",
+      "tags": [
+        "笔记填空",
+        "事实判断"
+      ],
+      "description": "93 张去重词卡 · 37 句双语原文 · 9/13 · 4 道错题解析",
+      "path": "reviews/2026-12-01/reading/exam/georgia-okeeffe/index.html",
+      "dateBasis": "用户提供的 1201 阅读模考文档",
+      "aliases": [],
+      "title": "1201-阅读-模考-Georgia O'Keeffe 乔治娅·欧姬芙",
+      "url": "/ielts-review-library/reviews/2026-12-01/reading/exam/georgia-okeeffe/"
+    },
+    {
+      "id": "adapting-to-the-effects-of-climate-change-1201",
+      "date": "2026-12-01",
+      "skill": "阅读",
+      "kind": "模考",
+      "en": "Adapting to the effects of climate change",
+      "zh": "适应气候变化的影响",
+      "topic": "自然与环境",
+      "tags": [
+        "段落匹配",
+        "句子填空",
+        "人物匹配"
+      ],
+      "description": "94 张去重词卡 · 39 句双语原文 · 11/13 · 2 道错题解析",
+      "path": "reviews/2026-12-01/reading/exam/adapting-to-the-effects-of-climate-change/index.html",
+      "dateBasis": "用户提供的 1201 阅读模考文档",
+      "aliases": [],
+      "title": "1201-阅读-模考-Adapting to the effects of climate change 适应气候变化的影响",
+      "url": "/ielts-review-library/reviews/2026-12-01/reading/exam/adapting-to-the-effects-of-climate-change/"
+    },
+    {
+      "id": "a-new-role-for-livestock-guard-dogs-1201",
+      "date": "2026-12-01",
+      "skill": "阅读",
+      "kind": "模考",
+      "en": "A new role for livestock guard dogs",
+      "zh": "牲畜护卫犬的新角色",
+      "topic": "自然与环境",
+      "tags": [
+        "段落匹配",
+        "人物匹配",
+        "摘要填空"
+      ],
+      "description": "83 张去重词卡 · 40 句双语原文 · 6/14 · 8 道错题解析",
+      "path": "reviews/2026-12-01/reading/exam/a-new-role-for-livestock-guard-dogs/index.html",
+      "dateBasis": "用户提供的 1201 阅读模考文档",
+      "aliases": [],
+      "title": "1201-阅读-模考-A new role for livestock guard dogs 牲畜护卫犬的新角色",
+      "url": "/ielts-review-library/reviews/2026-12-01/reading/exam/a-new-role-for-livestock-guard-dogs/"
+    },
     {
       "id": "theatre-programmes-1130",
       "date": "2026-11-30",

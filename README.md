@@ -24,6 +24,9 @@
 
 | 日期 | 科目与题型 | 标准名称与链接 |
 |---|---|---|
+| 2026-12-01 | 阅读 模考 | [1201-阅读-模考-Georgia O'Keeffe 乔治娅·欧姬芙](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-01/reading/exam/georgia-okeeffe/) |
+| 2026-12-01 | 阅读 模考 | [1201-阅读-模考-Adapting to the effects of climate change 适应气候变化的影响](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-01/reading/exam/adapting-to-the-effects-of-climate-change/) |
+| 2026-12-01 | 阅读 模考 | [1201-阅读-模考-A new role for livestock guard dogs 牲畜护卫犬的新角色](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-01/reading/exam/a-new-role-for-livestock-guard-dogs/) |
 | 2026-11-30 | 听力 Part 3 | [1130-听力-Part 3-Theatre Programmes 剧院节目册](https://irisfw2026.github.io/ielts-review-library/reviews/2026-11-30/listening/part-3/theatre-programmes/) |
 | 2026-11-30 | 阅读 模考 | [1130-阅读-模考-Robots and us 机器人与我们](https://irisfw2026.github.io/ielts-review-library/reviews/2026-11-30/reading/exam/robots-and-us/) |
 | 2026-11-30 | 听力 Part 4 | [1130-听力-Part 4-Inclusive Design 包容性设计](https://irisfw2026.github.io/ielts-review-library/reviews/2026-11-30/listening/part-4/inclusive-design/) |
