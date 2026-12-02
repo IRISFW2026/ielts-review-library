@@ -1,8 +1,84 @@
 {
   "version": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "naming": "MMDD-科目-题型-English topic 中文主题",
   "entries": [
+    {
+      "id": "human-geography-1202",
+      "date": "2026-12-02",
+      "skill": "听力",
+      "kind": "Part 3",
+      "en": "Human Geography Assignment",
+      "zh": "人文地理作业",
+      "topic": "教育与城市",
+      "tags": [
+        "1202 听力模考",
+        "匹配与单选"
+      ],
+      "description": "Q21–Q30 · 15 张词卡 · 87 段双语原文与原录音",
+      "path": "reviews/2026-12-02/listening/part-3/human-geography/index.html",
+      "dateBasis": "用户提供的 1202 听力模考文档与原录音",
+      "aliases": [],
+      "title": "1202-听力-Part 3-Human Geography Assignment 人文地理作业",
+      "url": "/ielts-review-library/reviews/2026-12-02/listening/part-3/human-geography/"
+    },
+    {
+      "id": "help-for-carers-1202",
+      "date": "2026-12-02",
+      "skill": "听力",
+      "kind": "Part 1",
+      "en": "Help for Carers",
+      "zh": "照护者支持",
+      "topic": "生活与服务",
+      "tags": [
+        "1202 听力模考",
+        "笔记填空"
+      ],
+      "description": "Q1–Q10 · 15 张词卡 · 62 段双语原文与原录音",
+      "path": "reviews/2026-12-02/listening/part-1/help-for-carers/index.html",
+      "dateBasis": "用户提供的 1202 听力模考文档与原录音",
+      "aliases": [],
+      "title": "1202-听力-Part 1-Help for Carers 照护者支持",
+      "url": "/ielts-review-library/reviews/2026-12-02/listening/part-1/help-for-carers/"
+    },
+    {
+      "id": "elmley-volunteer-scheme-1202",
+      "date": "2026-12-02",
+      "skill": "听力",
+      "kind": "Part 2",
+      "en": "Elmley Volunteer Scheme",
+      "zh": "埃尔姆利志愿者计划",
+      "topic": "社区与服务",
+      "tags": [
+        "1202 听力模考",
+        "匹配与单选"
+      ],
+      "description": "Q11–Q20 · 16 张词卡 · 42 段双语原文与原录音",
+      "path": "reviews/2026-12-02/listening/part-2/elmley-volunteer-scheme/index.html",
+      "dateBasis": "用户提供的 1202 听力模考文档与原录音",
+      "aliases": [],
+      "title": "1202-听力-Part 2-Elmley Volunteer Scheme 埃尔姆利志愿者计划",
+      "url": "/ielts-review-library/reviews/2026-12-02/listening/part-2/elmley-volunteer-scheme/"
+    },
+    {
+      "id": "developing-food-trends-1202",
+      "date": "2026-12-02",
+      "skill": "听力",
+      "kind": "Part 4",
+      "en": "Developing Food Trends",
+      "zh": "饮食潮流的形成",
+      "topic": "饮食与社会",
+      "tags": [
+        "1202 听力模考",
+        "笔记填空"
+      ],
+      "description": "Q31–Q40 · 18 张词卡 · 40 段双语原文与原录音",
+      "path": "reviews/2026-12-02/listening/part-4/developing-food-trends/index.html",
+      "dateBasis": "用户提供的 1202 听力模考文档与原录音",
+      "aliases": [],
+      "title": "1202-听力-Part 4-Developing Food Trends 饮食潮流的形成",
+      "url": "/ielts-review-library/reviews/2026-12-02/listening/part-4/developing-food-trends/"
+    },
     {
       "id": "georgia-okeeffe-1201",
       "date": "2026-12-01",
