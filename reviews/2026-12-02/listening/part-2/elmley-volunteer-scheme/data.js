@@ -82,6 +82,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q11",
+      "term": "giving advice to visitors",
+      "ipa": "",
+      "zh": "为访客提供建议",
+      "note": "Q11 · 语境对应：游客问路，也会请志愿者推荐去处。题目／正确选项「giving advice to visitors」 ↔ 录音「Tourists often ask how to get to a particular shop」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 11,
+      "paragraph": "志愿者职责",
+      "examples": [
+        {
+          "en": "Tourists often ask how to get to a particular shop and they might also be grateful for recommendations about what to visit.",
+          "zh": "游客常问怎么去某家店，也会很乐意听到参观地点的推荐。",
+          "number": 11,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "elmley-volunteer-scheme-1202-4",
       "term": "audience",
       "ipa": "",
@@ -90,6 +110,26 @@ window.READING_REVIEW_DATA = {
       "stars": 4,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 12,
+      "paragraph": "志愿者职责",
+      "examples": [
+        {
+          "en": "The town holds a large number of concerts each year, and part of the role is to get everyone in the audience to the right place as smoothly as possible.",
+          "zh": "镇上每年办很多场音乐会，志愿者要尽可能顺畅地引导观众到正确的位置。",
+          "number": 12,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q12",
+      "term": "helping people find their seats",
+      "ipa": "",
+      "zh": "帮助观众找到座位",
+      "note": "Q12 · 同义定位。题目／正确选项「helping people find their seats」 ↔ 录音「get everyone in the audience to the right place」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
       "sourceOrder": 12,
       "paragraph": "志愿者职责",
       "examples": [
@@ -162,6 +202,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q13",
+      "term": "encouraging cooperation between local organisations",
+      "ipa": "",
+      "zh": "促进本地组织合作",
+      "note": "Q13 · 同义定位。题目／正确选项「encouraging cooperation between local organisations」 ↔ 录音「how groups can help each other」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
+      "sourceOrder": 15,
+      "paragraph": "志愿者职责",
+      "examples": [
+        {
+          "en": "Here the volunteers talk about how groups can help each other.",
+          "zh": "在这里，志愿者会讨论这些团体怎样互相帮助。",
+          "number": 15,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "elmley-volunteer-scheme-1202-9",
       "term": "suggestions",
       "ipa": "",
@@ -170,6 +230,26 @@ window.READING_REVIEW_DATA = {
       "stars": 4,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 20,
+      "paragraph": "志愿者职责",
+      "examples": [
+        {
+          "en": "We depend on volunteers though to find out what people think of events they've attended and any suggestions they have for the future.",
+          "zh": "不过，志愿者要了解人们对参加过的活动有什么看法，以及对未来有什么建议。",
+          "number": 20,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q14",
+      "term": "collecting feedback on events",
+      "ipa": "",
+      "zh": "收集活动反馈",
+      "note": "Q14 · 同义定位。题目／正确选项「collecting feedback on events」 ↔ 录音「find out what people think of events they've attended」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
       "sourceOrder": 20,
       "paragraph": "志愿者职责",
       "examples": [
@@ -222,6 +302,66 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q15",
+      "term": "providing entertainment",
+      "ipa": "",
+      "zh": "提供娱乐节目",
+      "note": "Q15 · 类别与例子。题目／正确选项「providing entertainment」 ↔ 录音「put on a show」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 23,
+      "paragraph": "志愿者职责",
+      "examples": [
+        {
+          "en": "The volunteers welcome the guests and when everyone's sitting down and relaxing after the meal some volunteers put on a show.",
+          "zh": "志愿者欢迎来宾，大家餐后坐下来休息时，有些志愿者会演出。",
+          "number": 23,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q16",
+      "term": "providing publicity about a council service",
+      "ipa": "",
+      "zh": "宣传地方议会的服务",
+      "note": "Q16 · 语境对应：it 指议会网站。题目／正确选项「providing publicity about a council service」 ↔ 录音「making sure residents know about it」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 25,
+      "paragraph": "志愿者职责",
+      "examples": [
+        {
+          "en": "The town council has a website of course and volunteers are asked to help by making sure residents know about it.",
+          "zh": "镇议会有网站，志愿者需要让居民知道这个网站。",
+          "number": 25,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q17",
+      "term": "requires the largest number of volunteers",
+      "ipa": "",
+      "zh": "需要最多志愿者",
+      "note": "Q17 · 比较关系：even more 承接音乐节所需人手已经更多。题目／正确选项「the science festival」 ↔ 录音「even more help is required for the science festival」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 30,
+      "paragraph": "节庆与工作安排",
+      "examples": [
+        {
+          "en": "The book festival lasts three days and uses several venues, which all need volunteers. More are needed for the music festival because that lasts a whole week, and even more help is required for the science festival even though it's only two days long.",
+          "zh": "图书节持续三天，多个场地都需要志愿者。音乐节持续一整周，需要的人更多。科学节虽只有两天，却还需要更多人手。",
+          "number": 30,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "elmley-volunteer-scheme-1202-12",
       "term": "essential",
       "ipa": "",
@@ -262,6 +402,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q18",
+      "term": "interpersonal skills",
+      "ipa": "",
+      "zh": "人际交往能力",
+      "note": "Q18 · 能力的具体表现。题目／正确选项「interpersonal skills」 ↔ 录音「get on well with other people」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 34,
+      "paragraph": "节庆与工作安排",
+      "examples": [
+        {
+          "en": "What's essential, though, is being able to get on well with other people, and also to deal with someone who's behaving badly, as occasionally happens.",
+          "zh": "真正必不可少的是能与他人融洽相处，有时也需要应对举止不当的人。",
+          "number": 34,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "elmley-volunteer-scheme-1202-14",
       "term": "onward",
       "ipa": "",
@@ -270,6 +430,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 35,
+      "paragraph": "节庆与工作安排",
+      "examples": [
+        {
+          "en": "Our plan is to get you working in September after a week's training starting on the second, so we'll be timetabling you for duties the following week, from the ninth onward.",
+          "zh": "计划是9月2日开始培训一周，接下来一周从9号起安排你们值勤。",
+          "number": 35,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q19",
+      "term": "start working in the week beginning 9 September",
+      "ipa": "",
+      "zh": "从9月9日开始的那一周上岗",
+      "note": "Q19 · 日期与事件定位：2号培训，9号开始值勤。题目／正确选项「9 September.」 ↔ 录音「timetabling you for duties the following week, from the ninth onward」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
       "sourceOrder": 35,
       "paragraph": "节庆与工作安排",
       "examples": [
@@ -310,6 +490,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 39,
+      "paragraph": "年度活动",
+      "examples": [
+        {
+          "en": "Our forthcoming event is a trip along the canal from here to Dewhurst and back.",
+          "zh": "接下来安排的是沿运河从这里往返德赫斯特。",
+          "number": 39,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "elmley-volunteer-scheme-1202-paraphrase-q20",
+      "term": "the next annual event is a boat trip",
+      "ipa": "",
+      "zh": "下次年度活动是乘船出游",
+      "note": "Q20 · 同义定位：forthcoming 对应 next，沿运河旅行对应 boat trip。题目／正确选项「a boat trip」 ↔ 录音「Our forthcoming event is a trip along the canal」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
       "sourceOrder": 39,
       "paragraph": "年度活动",
       "examples": [

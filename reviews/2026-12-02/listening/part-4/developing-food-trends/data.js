@@ -2,6 +2,26 @@ window.READING_REVIEW_CONFIG = {"id": "developing-food-trends-1202", "title": "1
 window.READING_REVIEW_DATA = {
   "items": [
     {
+      "id": "developing-food-trends-1202-paraphrase-q31",
+      "term": "photos of food being shared",
+      "ipa": "",
+      "zh": "食物照片被分享",
+      "note": "Q31 · 主动与被动转换。题目／正确选项「The growth in interest in food fashions started with photos of food being shared on social media.」 ↔ 录音「taking photos of their food and instantly sharing them」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 5,
+      "paragraph": "饮食潮流如何形成",
+      "examples": [
+        {
+          "en": "Interest in food fashions has risen rapidly since the birth of the smartphone when people first began taking photos of their food and instantly sharing them with their friends.",
+          "zh": "自智能手机问世以来，人们开始为食物拍照并立刻分享给朋友，对饮食潮流的兴趣也迅速上升。",
+          "number": 5,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "developing-food-trends-1202-2",
       "term": "influencers",
       "ipa": "",
@@ -82,6 +102,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "developing-food-trends-1202-paraphrase-q32",
+      "term": "sales of vegan food brands have grown rapidly",
+      "ipa": "",
+      "zh": "纯素食品品牌销量增长很快",
+      "note": "Q32 · 句式转换：录音说的是销售纯素食品的公司。题目／正确选项「Sales of vegan food brands have grown rapidly this way.」 ↔ 录音「increase sales really quickly in this way」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 10,
+      "paragraph": "饮食潮流如何形成",
+      "examples": [
+        {
+          "en": "Companies which sell vegan produce were pioneers in being able to increase sales really quickly in this way.",
+          "zh": "销售纯素食品的公司率先用这种方法迅速提高销量。",
+          "number": 10,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "developing-food-trends-1202-6",
       "term": "ingredients",
       "ipa": "",
@@ -122,6 +162,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "developing-food-trends-1202-paraphrase-q33",
+      "term": "famous chefs",
+      "ipa": "",
+      "zh": "名厨",
+      "note": "Q33 · 同义定位。题目／正确选项「Famous chefs are influential.」 ↔ 录音「well-known chefs」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
+      "sourceOrder": 12,
+      "paragraph": "饮食潮流如何形成",
+      "examples": [
+        {
+          "en": "They have dedicated teams closely following which new products or ingredients are trending on social media and are particularly interested in what well-known chefs are putting on their menus.",
+          "zh": "超市有专门团队跟踪社交媒体上哪些新品或食材正火，尤其关注名厨把什么放到菜单上。",
+          "number": 12,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "developing-food-trends-1202-8",
       "term": "journalists",
       "ipa": "",
@@ -130,6 +190,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 15,
+      "paragraph": "牛油果",
+      "examples": [
+        {
+          "en": "They paid for a group of journalists to travel out to South Africa to meet avocado farmers.",
+          "zh": "他们出钱让一批记者去南非见牛油果种植户。",
+          "number": 15,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "developing-food-trends-1202-paraphrase-q34",
+      "term": "journalists were invited to visit growers",
+      "ipa": "",
+      "zh": "记者受邀探访种植者",
+      "note": "Q34 · 句式转换：growers 对应 farmers。题目／正确选项「The avocado: Journalists were invited to visit growers in South Africa.」 ↔ 录音「paid for a group of journalists to travel out to South Africa to meet avocado farmers」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
       "sourceOrder": 15,
       "paragraph": "牛油果",
       "examples": [
@@ -182,6 +262,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "developing-food-trends-1202-paraphrase-q35",
+      "term": "health benefits",
+      "ipa": "",
+      "zh": "对健康的好处",
+      "note": "Q35 · 词形转换。题目／正确选项「The avocado: Advertising focused on its health benefits.」 ↔ 录音「beneficial for health」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 17,
+      "paragraph": "牛油果",
+      "examples": [
+        {
+          "en": "Advertisements were designed to promote the avocado as a superfood rich in nutrients and therefore beneficial for health.",
+          "zh": "广告把牛油果宣传为富含营养、有益健康的超级食物。",
+          "number": 17,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "developing-food-trends-1202-11",
       "term": "competitors",
       "ipa": "",
@@ -222,6 +322,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "developing-food-trends-1202-paraphrase-q36",
+      "term": "promotion through coffee shops",
+      "ipa": "",
+      "zh": "通过咖啡店推广",
+      "note": "Q36 · 语境对应：连锁咖啡店是推广渠道。题目／正确选项「Oat milk: Promotion in the USA through coffee shops reduced the need for advertising.」 ↔ 录音「getting the product into coffee chains」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 23,
+      "paragraph": "燕麦奶",
+      "examples": [
+        {
+          "en": "In the USA, the brand decided against a big retail launch in favour of getting the product into coffee chains, which removed the need for a big advertising budget.",
+          "zh": "在美国，该品牌放弃了大规模零售推广，转而通过连锁咖啡店推广产品，省下了一大笔广告预算。",
+          "number": 23,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "developing-food-trends-1202-13",
       "term": "impact",
       "ipa": "",
@@ -230,6 +350,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 25,
+      "paragraph": "燕麦奶",
+      "examples": [
+        {
+          "en": "Many consumers prefer it because it has less of an impact on the environment.",
+          "zh": "许多消费者更喜欢它，因为它对环境的影响较小。",
+          "number": 25,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "developing-food-trends-1202-paraphrase-q37",
+      "term": "consumers concerned about the environment",
+      "ipa": "",
+      "zh": "关注环境的消费者",
+      "note": "Q37 · 因果对应：环境影响较小，所以受到这些消费者欢迎。题目／正确选项「Oat milk: It appealed to consumers who are concerned about the environment.」 ↔ 录音「Many consumers prefer it because it has less of an impact on the environment」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
       "sourceOrder": 25,
       "paragraph": "燕麦奶",
       "examples": [
@@ -270,6 +410,26 @@ window.READING_REVIEW_DATA = {
       "stars": 4,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 28,
+      "paragraph": "挪威斯克雷鳕鱼",
+      "examples": [
+        {
+          "en": "The demand for skrei has been used by a food marketing agency to build the reputation of Norway's fisheries in general.",
+          "zh": "一家食品营销机构借斯克雷鳕鱼的需求，提升了挪威整个渔业的声誉。",
+          "number": 28,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "developing-food-trends-1202-paraphrase-q38",
+      "term": "strengthen the reputation of Norwegian seafood",
+      "ipa": "",
+      "zh": "提升挪威海产品的声誉",
+      "note": "Q38 · 同义定位。题目／正确选项「Norwegian skrei: has helped strengthen the reputation of Norwegian seafood.」 ↔ 录音「build the reputation of Norway's fisheries」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
       "sourceOrder": 28,
       "paragraph": "挪威斯克雷鳕鱼",
       "examples": [
@@ -342,6 +502,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "developing-food-trends-1202-paraphrase-q39",
+      "term": "an increase in its price",
+      "ipa": "",
+      "zh": "价格上涨",
+      "note": "Q39 · 同义定位：soared 强调涨幅很大。题目／正确选项「Quinoa: Its success led to an increase in its price.」 ↔ 录音「the price soared」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
+      "sourceOrder": 33,
+      "paragraph": "伦理问题与藜麦",
+      "examples": [
+        {
+          "en": "This plant is native to Peru and when demand peaked some years ago the price soared making it unaffordable for local people.",
+          "zh": "它原产于秘鲁。几年前需求达到高峰时，价格飙升，当地人买不起了。",
+          "number": 33,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "developing-food-trends-1202-18",
       "term": "fertility",
       "ipa": "",
@@ -350,6 +530,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 36,
+      "paragraph": "伦理问题与藜麦",
+      "examples": [
+        {
+          "en": "One issue has been that the fertility of the soil decreased dramatically which could potentially lead to desertification in some areas.",
+          "zh": "一个问题是土壤肥力大幅下降，部分区域可能因此荒漠化。",
+          "number": 36,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "developing-food-trends-1202-paraphrase-q40",
+      "term": "poor quality soil",
+      "ipa": "",
+      "zh": "土壤质量差",
+      "note": "Q40 · 语境对应：土壤肥力大幅下降。题目／正确选项「Quinoa: Overuse of resources resulted in poor quality soil.」 ↔ 录音「the fertility of the soil decreased dramatically」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
       "sourceOrder": 36,
       "paragraph": "伦理问题与藜麦",
       "examples": [

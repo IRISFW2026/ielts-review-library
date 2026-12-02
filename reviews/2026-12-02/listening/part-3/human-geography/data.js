@@ -42,6 +42,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "human-geography-1202-paraphrase-q21",
+      "term": "easy to find facts",
+      "ipa": "",
+      "zh": "容易找到资料",
+      "note": "Q21 · 同义定位。题目／正确选项「It will be easy to find facts about this.」 ↔ 录音「quite straightforward to find on the internet」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
+      "sourceOrder": 12,
+      "paragraph": "选题与五个人文地理方向",
+      "examples": [
+        {
+          "en": "Yeah, but quite straightforward to find on the internet.",
+          "zh": "是啊，不过网上很容易找到。",
+          "number": 12,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "human-geography-1202-3",
       "term": "fascinating",
       "ipa": "",
@@ -50,6 +70,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 17,
+      "paragraph": "选题与五个人文地理方向",
+      "examples": [
+        {
+          "en": "Yes, fascinating, wasn't it?",
+          "zh": "对，很有意思吧？",
+          "number": 17,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "human-geography-1202-paraphrase-q22",
+      "term": "the information was interesting",
+      "ipa": "",
+      "zh": "课程内容有趣",
+      "note": "Q22 · 同义定位。题目／正确选项「The information provided about this was interesting.」 ↔ 录音「fascinating, wasn't it?」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
       "sourceOrder": 17,
       "paragraph": "选题与五个人文地理方向",
       "examples": [
@@ -77,6 +117,46 @@ window.READING_REVIEW_DATA = {
           "en": "I thought that had been taken off the syllabus for this year.",
           "zh": "我以为这一项今年已经从课程大纲删掉了。",
           "number": 21,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "human-geography-1202-paraphrase-q23",
+      "term": "may not be relevant to their course",
+      "ipa": "",
+      "zh": "可能与课程无关",
+      "note": "Q23 · 语境推断：可能已从当年的课程大纲删去。题目／正确选项「This may not be relevant to their course.」 ↔ 录音「taken off the syllabus for this year」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 21,
+      "paragraph": "选题与五个人文地理方向",
+      "examples": [
+        {
+          "en": "I thought that had been taken off the syllabus for this year.",
+          "zh": "我以为这一项今年已经从课程大纲删掉了。",
+          "number": 21,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "human-geography-1202-paraphrase-q24",
+      "term": "the information was too vague",
+      "ipa": "",
+      "zh": "给的信息过于笼统",
+      "note": "Q24 · 同义定位。题目／正确选项「The information given about this was too vague.」 ↔ 录音「all so general and the lecturer didn't give any useful examples」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
+      "sourceOrder": 30,
+      "paragraph": "选题与五个人文地理方向",
+      "examples": [
+        {
+          "en": "It was all so general and the lecturer didn't give any useful examples.",
+          "zh": "内容太笼统，老师也没给有用的例子。",
+          "number": 30,
           "source": "original"
         }
       ]
@@ -142,6 +222,46 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "human-geography-1202-paraphrase-q25",
+      "term": "the facts may not be reliable",
+      "ipa": "",
+      "zh": "数据可能不可靠",
+      "note": "Q25 · 因果对应：数据被故意操纵，所以可能不可靠。题目／正确选项「The facts about this may not be reliable.」 ↔ 录音「They're sometimes deliberately manipulated」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 37,
+      "paragraph": "选题与五个人文地理方向",
+      "examples": [
+        {
+          "en": "They're sometimes deliberately manipulated.",
+          "zh": "它们有时会被故意操纵。",
+          "number": 37,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "human-geography-1202-paraphrase-q26",
+      "term": "unemployment",
+      "ipa": "",
+      "zh": "失业",
+      "note": "Q26 · 同义定位。题目／正确选项「unemployment.」 ↔ 录音「a lot of people don't have jobs」。",
+      "stars": 5,
+      "type": "word",
+      "pos": "听力同义替换",
+      "sourceOrder": 48,
+      "paragraph": "城市问题与郊区发展",
+      "examples": [
+        {
+          "en": "But where I come from, that's linked to another more serious issue, which is that a lot of people don't have jobs.",
+          "zh": "但我家乡这和另一个更严重的问题有关，就是很多人没有工作。",
+          "number": 48,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "human-geography-1202-8",
       "term": "outskirts",
       "ipa": "",
@@ -170,6 +290,26 @@ window.READING_REVIEW_DATA = {
       "stars": 4,
       "pos": "短语／语块",
       "type": "phrase",
+      "sourceOrder": 54,
+      "paragraph": "城市问题与郊区发展",
+      "examples": [
+        {
+          "en": "But the outskirts are ideal for buildings that need a lot of space, like for conferences.",
+          "zh": "不过市郊适合占地大的建筑，比如会议场馆。",
+          "number": 54,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "human-geography-1202-paraphrase-q27",
+      "term": "new conference centres on the outskirts",
+      "ipa": "",
+      "zh": "市郊新建的会议中心",
+      "note": "Q27 · 语境对应：后续两人都说自己的城市开了会议场馆。题目／正确选项「conference centres」 ↔ 录音「the outskirts are ideal for buildings that need a lot of space, like for conferences」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
       "sourceOrder": 54,
       "paragraph": "城市问题与郊区发展",
       "examples": [
@@ -242,6 +382,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "human-geography-1202-paraphrase-q28",
+      "term": "have unexpected costs",
+      "ipa": "",
+      "zh": "出现意外开支",
+      "note": "Q28 · 同义定位。题目／正确选项「have unexpected costs.」 ↔ 录音「it's often not budgeted for」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
+      "sourceOrder": 65,
+      "paragraph": "旧工业用地与生态城市",
+      "examples": [
+        {
+          "en": "Hmm, that can't be cheap, and I bet it's often not budgeted for.",
+          "zh": "那肯定不便宜，而且我猜常常没列入预算。",
+          "number": 65,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "human-geography-1202-13",
       "term": "renewable energy",
       "ipa": "",
@@ -250,6 +410,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "短语／语块",
       "type": "phrase",
+      "sourceOrder": 71,
+      "paragraph": "旧工业用地与生态城市",
+      "examples": [
+        {
+          "en": "That might be a good example of a city which set out to depend entirely on renewable energy.",
+          "zh": "它可作为试图完全依赖可再生能源的城市实例。",
+          "number": 71,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "human-geography-1202-paraphrase-q29",
+      "term": "sustainable energy use",
+      "ipa": "",
+      "zh": "可持续使用能源",
+      "note": "Q29 · 目标与具体做法。题目／正确选项「sustainable energy use.」 ↔ 录音「set out to depend entirely on renewable energy」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
       "sourceOrder": 71,
       "paragraph": "旧工业用地与生态城市",
       "examples": [
@@ -290,6 +470,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "短语／语块",
       "type": "phrase",
+      "sourceOrder": 81,
+      "paragraph": "旧工业用地与生态城市",
+      "examples": [
+        {
+          "en": "I'm not sure how far they've got with it.",
+          "zh": "我不确定如今建到什么程度了。",
+          "number": 81,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "human-geography-1202-paraphrase-q30",
+      "term": "how much of it has actually been built",
+      "ipa": "",
+      "zh": "实际建了多少",
+      "note": "Q30 · 同义定位。题目／正确选项「how much of it has actually been built.」 ↔ 录音「how far they've got with it」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
       "sourceOrder": 81,
       "paragraph": "旧工业用地与生态城市",
       "examples": [

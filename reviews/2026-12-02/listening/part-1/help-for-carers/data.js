@@ -62,6 +62,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "help-for-carers-1202-paraphrase-q1",
+      "term": "give the carer a break",
+      "ipa": "",
+      "zh": "让照护者休息一下",
+      "note": "Q1 · 句式转换。题目／正确选项「This can give the carer: a break」 ↔ 录音「they sometimes need a break」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 13,
+      "paragraph": "开场与照护支持",
+      "examples": [
+        {
+          "en": "They realise that carers sometimes need time for all the other responsibilities they have, apart from the person they're caring for, and also that they sometimes need a break.",
+          "zh": "他们知道，照护者除了照顾家人，有时还要腾出时间处理其他责任，也需要休息。",
+          "number": 13,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "help-for-carers-1202-4",
       "term": "assessment",
       "ipa": "",
@@ -102,6 +122,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "help-for-carers-1202-paraphrase-q2",
+      "term": "how much time the caring involves",
+      "ipa": "",
+      "zh": "照护要花多少时间",
+      "note": "Q2 · 句式转换。题目／正确选项「Assessment of mother’s needs: how much time the caring involves」 ↔ 录音「the amount of time you spend looking after your mother」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 19,
+      "paragraph": "评估照护需求",
+      "examples": [
+        {
+          "en": "So for a start, they'd want to know the amount of time you spend looking after your mother every day.",
+          "zh": "首先，他们想了解你每天花多少时间照顾母亲。",
+          "number": 19,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "help-for-carers-1202-6",
       "term": "get into the shower",
       "ipa": "",
@@ -110,6 +150,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "短语／语块",
       "type": "phrase",
+      "sourceOrder": 25,
+      "paragraph": "评估照护需求",
+      "examples": [
+        {
+          "en": "And also I help her get into the shower in the morning.",
+          "zh": "早上我也会扶她进淋浴间。",
+          "number": 25,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "help-for-carers-1202-paraphrase-q3",
+      "term": "have a shower",
+      "ipa": "",
+      "zh": "洗淋浴",
+      "note": "Q3 · 语境对应：原文描述扶她进入淋浴间。题目／正确选项「Helping her have a shower」 ↔ 录音「get into the shower」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
       "sourceOrder": 25,
       "paragraph": "评估照护需求",
       "examples": [
@@ -142,6 +202,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "help-for-carers-1202-paraphrase-q4",
+      "term": "deal with money",
+      "ipa": "",
+      "zh": "处理金钱事务",
+      "note": "Q4 · 同义定位。题目／正确选项「Dealing with money」 ↔ 录音「cope using money」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
+      "sourceOrder": 27,
+      "paragraph": "评估照护需求",
+      "examples": [
+        {
+          "en": "They'll probably ask you if you do the shopping for her and help her at meal times, and whether she can cope using money.",
+          "zh": "他们可能还会问你是否替她购物、帮她吃饭，以及她能不能自己用钱。",
+          "number": 27,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "help-for-carers-1202-8",
       "term": "memory",
       "ipa": "",
@@ -157,6 +237,66 @@ window.READING_REVIEW_DATA = {
           "en": "So recently I've noticed she started to have quite bad problems with her memory.",
           "zh": "最近我发现她的记忆力开始出现相当严重的问题。",
           "number": 33,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "help-for-carers-1202-paraphrase-q5",
+      "term": "loss of memory",
+      "ipa": "",
+      "zh": "记忆力减退",
+      "note": "Q5 · 语境对应。题目／正确选项「Loss of memory」 ↔ 录音「problems with her memory」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 33,
+      "paragraph": "照护困难",
+      "examples": [
+        {
+          "en": "So recently I've noticed she started to have quite bad problems with her memory.",
+          "zh": "最近我发现她的记忆力开始出现相当严重的问题。",
+          "number": 33,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "help-for-carers-1202-paraphrase-q6",
+      "term": "lift her",
+      "ipa": "",
+      "zh": "扶抱她",
+      "note": "Q6 · 词形与直接定位。题目／正确选项「lifting her」 ↔ 录音「Lifting her, for example?」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 38,
+      "paragraph": "照护困难",
+      "examples": [
+        {
+          "en": "Lifting her, for example?",
+          "zh": "比如把她扶抱起来？",
+          "number": 38,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "help-for-carers-1202-paraphrase-q7",
+      "term": "prevent a fall",
+      "ipa": "",
+      "zh": "预防跌倒",
+      "note": "Q7 · 同义定位。题目／正确选项「Preventing a fall」 ↔ 录音「avoid the possibility of your mum having a fall」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
+      "sourceOrder": 42,
+      "paragraph": "照护困难",
+      "examples": [
+        {
+          "en": "They can give you advice about that, and also about how to avoid the possibility of your mum having a fall.",
+          "zh": "他们可以就这件事给你建议，也能告诉你怎样预防你妈妈跌倒。",
+          "number": 42,
           "source": "original"
         }
       ]
@@ -202,6 +342,26 @@ window.READING_REVIEW_DATA = {
       ]
     },
     {
+      "id": "help-for-carers-1202-paraphrase-q8",
+      "term": "cost of a taxi",
+      "ipa": "",
+      "zh": "出租车费用",
+      "note": "Q8 · 例子定位。题目／正确选项「Transport costs, e.g. cost of a taxi」 ↔ 录音「help you with transport costs, like if you have to get a taxi」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
+      "sourceOrder": 45,
+      "paragraph": "可获得的支持",
+      "examples": [
+        {
+          "en": "Well, they might support you financially, so they might help you with transport costs, like if you have to get a taxi to take your mother for an appointment, for example.",
+          "zh": "他们可能给你经济支持，比如报销交通费。要打车带你母亲去赴约，就可能用得上。",
+          "number": 45,
+          "source": "original"
+        }
+      ]
+    },
+    {
       "id": "help-for-carers-1202-11",
       "term": "claim",
       "ipa": "",
@@ -230,6 +390,26 @@ window.READING_REVIEW_DATA = {
       "stars": 5,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 49,
+      "paragraph": "可获得的支持",
+      "examples": [
+        {
+          "en": "And you can claim for the insurance too.",
+          "zh": "保险费也可以申报。",
+          "number": 49,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "help-for-carers-1202-paraphrase-q9",
+      "term": "car-related costs",
+      "ipa": "",
+      "zh": "与用车相关的开支",
+      "note": "Q9 · 类别与例子。题目／正确选项「Car-related costs, e.g. fuel and insurance」 ↔ 录音「claim for the insurance too」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力答案定位",
       "sourceOrder": 49,
       "paragraph": "可获得的支持",
       "examples": [
@@ -290,6 +470,26 @@ window.READING_REVIEW_DATA = {
       "stars": 4,
       "pos": "词汇",
       "type": "word",
+      "sourceOrder": 56,
+      "paragraph": "可获得的支持",
+      "examples": [
+        {
+          "en": "Well, tell the council, because they may be able to give you some advice on how to minimise it.",
+          "zh": "那就跟议会说，他们也许能给你一些减压建议。",
+          "number": 56,
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "help-for-carers-1202-paraphrase-q10",
+      "term": "help to reduce stress",
+      "ipa": "",
+      "zh": "帮助减轻压力",
+      "note": "Q10 · 同义定位：it 回指前文的 stress。题目／正确选项「Help to reduce stress」 ↔ 录音「give you some advice on how to minimise it」。",
+      "stars": 5,
+      "type": "phrase",
+      "pos": "听力同义替换",
       "sourceOrder": 56,
       "paragraph": "可获得的支持",
       "examples": [
