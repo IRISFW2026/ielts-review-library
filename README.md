@@ -24,6 +24,10 @@
 
 | 日期 | 科目与题型 | 标准名称与链接 |
 |---|---|---|
+| 2026-12-08 | 听力 Part 1 | [1208-听力-Part 1-Restaurant Recommendations 餐厅推荐](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-08/listening/part-1/restaurant-recommendations/) |
+| 2026-12-08 | 听力 Part 4 | [1208-听力-Part 4-Reclaiming Urban Rivers 城市河流再利用](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-08/listening/part-4/reclaiming-urban-rivers/) |
+| 2026-12-08 | 听力 Part 3 | [1208-听力-Part 3-Loneliness 孤独感](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-08/listening/part-3/loneliness/) |
+| 2026-12-08 | 听力 Part 2 | [1208-听力-Part 2-Edelman Pottery 埃德尔曼陶艺工坊](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-08/listening/part-2/edelman-pottery/) |
 | 2026-12-02 | 听力 Part 3 | [1202-听力-Part 3-Human Geography Assignment 人文地理作业](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-02/listening/part-3/human-geography/) |
 | 2026-12-02 | 听力 Part 1 | [1202-听力-Part 1-Help for Carers 照护者支持](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-02/listening/part-1/help-for-carers/) |
 | 2026-12-02 | 听力 Part 2 | [1202-听力-Part 2-Elmley Volunteer Scheme 埃尔姆利志愿者计划](https://irisfw2026.github.io/ielts-review-library/reviews/2026-12-02/listening/part-2/elmley-volunteer-scheme/) |

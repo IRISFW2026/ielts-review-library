@@ -1,8 +1,84 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-08",
   "naming": "MMDD-科目-题型-English topic 中文主题",
   "entries": [
+    {
+      "id": "restaurant-recommendations-1208",
+      "date": "2026-12-08",
+      "skill": "听力",
+      "kind": "Part 1",
+      "en": "Restaurant Recommendations",
+      "zh": "餐厅推荐",
+      "topic": "生活与餐饮",
+      "tags": [
+        "1208 听力模考",
+        "表格填空"
+      ],
+      "description": "Q1–Q10 · 22 张词卡 · 85 段原录音 · 10 组题目与录音表达对照",
+      "path": "reviews/2026-12-08/listening/part-1/restaurant-recommendations/index.html",
+      "dateBasis": "用户提供的 1208 听力模考文档与录音",
+      "aliases": [],
+      "title": "1208-听力-Part 1-Restaurant Recommendations 餐厅推荐",
+      "url": "/ielts-review-library/reviews/2026-12-08/listening/part-1/restaurant-recommendations/"
+    },
+    {
+      "id": "reclaiming-urban-rivers-1208",
+      "date": "2026-12-08",
+      "skill": "听力",
+      "kind": "Part 4",
+      "en": "Reclaiming Urban Rivers",
+      "zh": "城市河流再利用",
+      "topic": "环境与城市",
+      "tags": [
+        "1208 听力模考",
+        "笔记填空"
+      ],
+      "description": "Q31–Q40 · 22 张词卡 · 40 段原录音 · 10 组题目与录音表达对照",
+      "path": "reviews/2026-12-08/listening/part-4/reclaiming-urban-rivers/index.html",
+      "dateBasis": "用户提供的 1208 听力模考文档与录音",
+      "aliases": [],
+      "title": "1208-听力-Part 4-Reclaiming Urban Rivers 城市河流再利用",
+      "url": "/ielts-review-library/reviews/2026-12-08/listening/part-4/reclaiming-urban-rivers/"
+    },
+    {
+      "id": "loneliness-1208",
+      "date": "2026-12-08",
+      "skill": "听力",
+      "kind": "Part 3",
+      "en": "Loneliness",
+      "zh": "孤独感",
+      "topic": "心理与社会",
+      "tags": [
+        "1208 听力模考",
+        "双选与单选"
+      ],
+      "description": "Q21–Q30 · 22 张词卡 · 69 段原录音 · 10 组题目与录音表达对照",
+      "path": "reviews/2026-12-08/listening/part-3/loneliness/index.html",
+      "dateBasis": "用户提供的 1208 听力模考文档与录音",
+      "aliases": [],
+      "title": "1208-听力-Part 3-Loneliness 孤独感",
+      "url": "/ielts-review-library/reviews/2026-12-08/listening/part-3/loneliness/"
+    },
+    {
+      "id": "edelman-pottery-1208",
+      "date": "2026-12-08",
+      "skill": "听力",
+      "kind": "Part 2",
+      "en": "Edelman Pottery",
+      "zh": "埃德尔曼陶艺工坊",
+      "topic": "艺术与手工",
+      "tags": [
+        "1208 听力模考",
+        "单选与双选"
+      ],
+      "description": "Q11–Q20 · 21 张词卡 · 57 段原录音 · 10 组题目与录音表达对照",
+      "path": "reviews/2026-12-08/listening/part-2/edelman-pottery/index.html",
+      "dateBasis": "用户提供的 1208 听力模考文档与录音",
+      "aliases": [],
+      "title": "1208-听力-Part 2-Edelman Pottery 埃德尔曼陶艺工坊",
+      "url": "/ielts-review-library/reviews/2026-12-08/listening/part-2/edelman-pottery/"
+    },
     {
       "id": "human-geography-1202",
       "date": "2026-12-02",
