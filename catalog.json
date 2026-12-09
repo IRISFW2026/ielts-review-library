@@ -1,8 +1,28 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "naming": "MMDD-科目-题型-English topic 中文主题",
   "entries": [
+    {
+      "id": "haircuts-and-hairstyles-1209",
+      "date": "2026-12-09",
+      "skill": "口语",
+      "kind": "话题词汇",
+      "en": "Haircuts & Hairstyles",
+      "zh": "理发与发型",
+      "topic": "个人生活与外貌",
+      "tags": [
+        "发型与美容",
+        "话题词汇",
+        "每词配图"
+      ],
+      "description": "81 个去重词条 · 每词配图 · 翻卡、默写、全部词汇与学习设置",
+      "path": "reviews/2026-12-09/speaking/vocabulary/haircuts-and-hairstyles/index.html",
+      "dateBasis": "根据 2026-12-09 hairdresser 主题词汇延伸整理",
+      "aliases": [],
+      "title": "1209-口语-话题词汇-Haircuts & Hairstyles 理发与发型",
+      "url": "/ielts-review-library/reviews/2026-12-09/speaking/vocabulary/haircuts-and-hairstyles/"
+    },
     {
       "id": "restaurant-recommendations-1208",
       "date": "2026-12-08",
