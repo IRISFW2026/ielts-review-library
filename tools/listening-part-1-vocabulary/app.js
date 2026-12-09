@@ -52,6 +52,7 @@ let shuffled = null;
 let activeList = [];
 let activeAudio = null;
 let speechRequest = 0;
+let focusAfterNavigation = null;
 const pageSize = 25;
 function asOptions(items) {
   return items.map(([value,label]) => `<option value="${safe(value)}">${safe(label)}</option>`).join('');
@@ -122,7 +123,7 @@ function showCards(card, mode) {
 function showDictation(card, mode) {
   const feedback = mode.feedback;
   const prompt = settings.prompt === 'audio' ? '听发音，写出英文' : card.meaning;
-  return `<section class="panel practice-panel">${progressTop(card,mode)}<div class="dictation-area"><h2>${safe(prompt)}</h2>${settings.prompt !== 'zh' || feedback ? `<div class="actions">${soundButton('speak')}${feedback ? soundButton('phrase','播放搭配') : ''}</div>` : ''}<form id="answer-form" class="answer-form"><label for="answer">你的答案</label><input id="answer" class="answer-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" lang="en" value="${safe(mode.typed)}" ${feedback?'readonly':''}><div class="actions"><button class="button primary" type="submit">${feedback ? '重试本题' : '检查答案'}</button>${feedback ? '' : '<button type="button" class="button" data-action="reveal">显示答案</button>'}</div></form>${feedback ? `<div class="feedback ${feedback==='correct'?'good':feedback==='incorrect'?'bad':''}" role="status"><strong>${feedback==='correct'?'正确':feedback==='incorrect'?'再试一次':'参考答案'} · ${safe(card.word)}${card.alternatives.length ? ` / ${card.alternatives.map(safe).join(' / ')}`:''}</strong>${detail(card,card.meaning)}</div>`:''}</div>${navigation(mode)}<p class="keys">Enter 检查答案 · 输入框外按 Space 播放发音</p><p id="speech-status" class="keys" role="status" hidden></p></section>`;
+  return `<section class="panel practice-panel">${progressTop(card,mode)}<div class="dictation-area"><h2>${safe(prompt)}</h2>${settings.prompt !== 'zh' || feedback ? `<div class="actions">${soundButton('speak')}${feedback ? soundButton('phrase','播放搭配') : ''}</div>` : ''}<form id="answer-form" class="answer-form"><label for="answer">你的答案</label><input id="answer" class="answer-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" lang="en" value="${safe(mode.typed)}" ${feedback?'readonly':''}><div class="actions"><button class="button primary" type="submit">${feedback ? '重试本题' : '检查答案'}</button>${feedback ? '' : '<button type="button" class="button" data-action="reveal">显示答案</button>'}</div></form>${feedback ? `<div class="feedback ${feedback==='correct'?'good':feedback==='incorrect'?'bad':''}" role="status"><strong>${feedback==='correct'?'正确':feedback==='incorrect'?'再试一次':'参考答案'} · ${safe(card.word)}${card.alternatives.length ? ` / ${card.alternatives.map(safe).join(' / ')}`:''}</strong>${detail(card,card.meaning)}</div>`:''}</div>${navigation(mode)}<p class="keys">Enter 检查答案 · Shift + Enter 下一题 · Alt / Option + P 发音 · R 重试本题</p><p id="speech-status" class="keys" role="status" hidden></p></section>`;
 }
 function showLibrary(rows) {
   const pages = Math.max(1,Math.ceil(rows.length / pageSize));
@@ -171,6 +172,10 @@ function switchView(next) {
   rebuildPracticeList();
   if (visit[view]) visit[view].index = Math.min(visit[view].index,Math.max(activeList.length-1,0));
   render();
+  if (focusAfterNavigation) {
+    $(focusAfterNavigation)?.focus({preventScroll:true});
+    focusAfterNavigation = null;
+  }
 }
 $('navigation').addEventListener('click',event => {
   const button = event.target.closest('[data-view]');
@@ -313,9 +318,7 @@ $('content').addEventListener('submit',event => {
   event.preventDefault();
   const mode = visit.dictation;
   const answer = $('answer');
-  if (mode.feedback) {
-    mode.feedback = null; mode.typed = ''; render(); $('answer').focus(); return;
-  }
+  if (mode.feedback) { retryDictation(); return; }
   if (!answer.value.trim()) { answer.focus(); return; }
   const card = activeList[mode.index];
   const match = [card.word,...card.alternatives].some(value => normalize(value) === normalize(answer.value));
@@ -324,17 +327,73 @@ $('content').addEventListener('submit',event => {
   render();
   $('content').querySelector('button[type=submit]')?.focus({preventScroll:true});
 });
-document.addEventListener('keydown',event => {
-  if (!visit[view] || !activeList.length || event.altKey || event.metaKey || event.ctrlKey || event.repeat || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
-  if (event.code === 'Space' && !event.target.closest('nav')) {
-    event.preventDefault(); act(view === 'cards' && visit.cards.revealed ? 'phrase' : 'speak');
-  } else if (event.key === 'Enter' && view === 'cards' && !event.target.closest('button')) {
-    event.preventDefault(); act('flip');
-  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault(); act(event.key === 'ArrowLeft' ? 'prev' : 'next');
-  } else if (view === 'cards' && /^[1-4]$/.test(event.key)) {
-    event.preventDefault(); act('rate',{dataset:{rating:event.key}});
+function retryDictation() {
+  const mode = visit.dictation;
+  if (!mode.feedback) return;
+  mode.feedback = null;
+  mode.typed = '';
+  render();
+  $('answer')?.focus({preventScroll:true});
+}
+const viewKeys = new Map([['f','cards'],['d','dictation'],['v','library'],['s','settings']]);
+function openByKeyboard(next, field) {
+  if (view === next) { $(field)?.focus({preventScroll:true}); return; }
+  focusAfterNavigation = field;
+  location.hash = next;
+}
+function handleShortcut(event) {
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.metaKey || event.ctrlKey || event.repeat) return;
+  const target = event.target;
+  const editing = target.matches('input:not([readonly]), textarea, select, [contenteditable="true"]');
+  const mode = visit[view];
+  const practising = mode && activeList.length > 0;
+  const key = event.key.toLowerCase();
+  if (event.altKey) {
+    if (practising && event.code === 'KeyP' && !event.shiftKey && !target.matches('select')) {
+      event.preventDefault();
+      act('speak');
+    }
+    return;
   }
-});
+  if (key === 'escape' && (target.id === 'search' || target.id === 'answer')) {
+    $('page-title').focus({preventScroll:true});
+    return;
+  }
+  if (practising && view === 'dictation' && key === 'enter' && event.shiftKey) {
+    event.preventDefault();
+    act('next');
+    return;
+  }
+  if (editing) return;
+  if (key === '/') {
+    event.preventDefault();
+    openByKeyboard('library','search');
+  } else if (viewKeys.has(key) && !event.shiftKey) {
+    event.preventDefault();
+    const next = viewKeys.get(key);
+    openByKeyboard(next,next === 'dictation' ? 'answer' : 'page-title');
+  } else if (practising) {
+    handlePracticeShortcut(event,key,target);
+  }
+}
+function handlePracticeShortcut(event,key,target) {
+  if (event.code === 'Space' && !target.closest('nav, a, summary') && (!target.closest('button') || target.dataset.action === 'flip')) {
+    event.preventDefault();
+    act(view === 'cards' && visit.cards.revealed ? 'phrase' : 'speak');
+  } else if (key === 'enter' && view === 'cards' && !target.closest('button, a, summary')) {
+    event.preventDefault();
+    act('flip');
+  } else if (key === 'arrowleft' || key === 'arrowright') {
+    event.preventDefault();
+    act(key === 'arrowleft' ? 'prev' : 'next');
+  } else if (view === 'cards' && /^[1-4]$/.test(key)) {
+    event.preventDefault();
+    act('rate',{dataset:{rating:key}});
+  } else if (view === 'dictation' && key === 'r' && visit.dictation.feedback) {
+    event.preventDefault();
+    retryDictation();
+  }
+}
+document.addEventListener('keydown',handleShortcut);
 for (const control of ['source','priority','category']) $(control).value = filter[control];
 switchView(view);
