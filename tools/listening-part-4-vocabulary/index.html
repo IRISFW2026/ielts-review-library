@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用 12 篇雅思听力 Part 4 真题练习场景词汇、翻卡和默写。">
+<title>雅思听力 Part 4 · 词汇复习</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="audio-index.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">P4</span><div><strong>听力词汇复习</strong><small>IELTS Listening</small></div></div>
+  <nav id="navigation" aria-label="复习功能">
+    <button data-view="cards" aria-current="page"><span aria-hidden="true">▤</span>翻卡复习</button>
+    <button data-view="dictation"><span aria-hidden="true">✎</span>默写复习</button>
+    <button data-view="library"><span aria-hidden="true">☷</span>全部词汇</button>
+    <button data-view="settings"><span aria-hidden="true">⚙</span>学习设置</button>
+  </nav>
+  <a class="backlink" href="../../index.html?skill=%E5%90%AC%E5%8A%9B">返回听力复习总览</a>
+  <div class="sidebar-progress"><strong>复习记录</strong><span id="sidebar-progress"></span></div>
+</aside>
+<main>
+  <header class="heading"><div><div class="eyebrow">雅思听力 · Part 4</div><h1 id="page-title" tabindex="-1">翻卡复习</h1><p id="page-description"></p></div><span class="collection" id="collection"></span></header>
+  <section class="filters" id="filters" aria-label="筛选词汇">
+    <label>场景<select id="category"></select></label>
+    <label>重要性<select id="priority"><option value="0">全部星级</option><option value="3">★★★ 优先听写</option><option value="2">★★ 熟悉搭配</option><option value="1">★ 场景拓展</option></select></label>
+    <label>词汇来源<select id="source"></select></label>
+    <label id="search-wrap">搜索词汇<input id="search" type="search" placeholder="英文、中文或搭配"></label>
+  </section>
+  <div id="content"></div>
+  <details class="tip">
+    <summary>键盘快捷键</summary>
+    <p><strong>模块</strong>　<kbd>F</kbd> 翻卡 · <kbd>D</kbd> 默写 · <kbd>V</kbd> 词库 · <kbd>S</kbd> 设置 · <kbd>/</kbd> 搜索词库</p>
+    <p><strong>通用练习</strong>　<kbd>←</kbd> / <kbd>→</kbd> 上一题／下一题 · <kbd>Alt</kbd>（Mac 用 <kbd>Option</kbd>）+ <kbd>P</kbd> 播放单词</p>
+    <p><strong>翻卡</strong>　<kbd>Enter</kbd> 翻卡 · <kbd>Space</kbd> 正面播放单词、背面播放搭配 · <kbd>1</kbd> 重来、<kbd>2</kbd> 困难、<kbd>3</kbd> 掌握、<kbd>4</kbd> 熟练</p>
+    <p><strong>默写</strong>　<kbd>Enter</kbd> 检查答案 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 下一题 · 判分后 <kbd>R</kbd> 重试 · <kbd>Esc</kbd> 退出输入框</p>
+  </details>
+</main>
+</div>
+</body></html>
