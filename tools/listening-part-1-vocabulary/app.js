@@ -103,7 +103,7 @@ function sourceLabel(card) {
   return card.sources.map(source => `${source.code ? `${source.code} · ` : ''}${source.title} Q${source.q}`).join(' / ');
 }
 function detail(card, primary) {
-  return `<div class="detail"><strong>${safe(primary)}</strong><p>${card.phrases.map(safe).join(' · ')}</p><p class="source-note">${safe(sourceLabel(card) || '场景扩词')}</p></div>`;
+  return `<div class="detail"><strong>${safe(primary)}</strong><p>${card.phrases.map(phrase => phrase === 'modern furniture' ? `${safe(phrase)}<span lang="zh-CN">（现代风格的家具）</span>` : safe(phrase)).join(' · ')}</p><p class="source-note">${safe(sourceLabel(card) || '场景扩词')}</p></div>`;
 }
 function soundButton(name, label = '播放词汇') {
   return `<button class="button icon-button" type="button" data-action="${name}" aria-label="${label}">🔊 <span>${label}</span></button>`;
